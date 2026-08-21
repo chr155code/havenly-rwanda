@@ -139,7 +139,7 @@ function Listings() {
 
         {results.length === 0 ? (
           <div className="mt-16 text-center">
-            <p className="text-lg font-semibold text-foreground">No properties match those requirements</p>
+            <p className="text-lg font-semibold text-foreground">There is no match to your search</p>
             <p className="mt-2 text-sm text-muted-foreground">Try widening your budget, city or bedrooms.</p>
             <a
               href="https://www.houseinrwanda.com/"
