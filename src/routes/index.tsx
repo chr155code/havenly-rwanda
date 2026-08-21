@@ -1,18 +1,32 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Search, ShieldCheck, Wallet, SlidersHorizontal } from "lucide-react";
+import {
+  Search,
+  ShieldCheck,
+  TrendingUp,
+  MapPin,
+  Home as HomeIcon,
+  BedDouble,
+  DollarSign,
+  Building2,
+} from "lucide-react";
 import { cities, propertyTypes, rentBudgets, saleBudgets, listings } from "@/lib/listings";
+import heroImg from "@/assets/hero-rwanda.jpg";
+import kigaliImg from "@/assets/city-kigali.jpg";
+import musanzeImg from "@/assets/city-musanze.jpg";
+import huyeImg from "@/assets/city-huye.jpg";
+import rubavuImg from "@/assets/city-rubavu.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Havenly — Find Houses to Rent or Buy in Rwanda" },
+      { title: "Havenly Rwanda — Find Houses to Rent or Buy" },
       {
         name: "description",
         content:
-          "Tell us your requirements and instantly see matching houses, apartments and land in Rwanda, linked straight to House in Rwanda.",
+          "Fill in your requirements and instantly see matching houses, apartments and land in Rwanda, linked straight to House in Rwanda.",
       },
-      { property: "og:title", content: "Havenly — Find Houses to Rent or Buy in Rwanda" },
+      { property: "og:title", content: "Havenly Rwanda — Find Houses to Rent or Buy" },
       {
         property: "og:description",
         content: "Set your budget, city and bedrooms and get matching Rwandan properties instantly.",
@@ -23,7 +37,17 @@ export const Route = createFileRoute("/")({
 });
 
 const selectClass =
-  "w-full rounded-xl border border-border bg-card px-3 py-3 text-sm text-card-foreground outline-none focus:border-primary";
+  "w-full appearance-none rounded-xl border border-border/70 bg-card/60 px-3 py-3 text-sm text-foreground outline-none backdrop-blur focus:border-primary";
+
+const labelClass =
+  "mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground";
+
+const cityCards = [
+  { name: "Kigali", img: kigaliImg, count: "500+ properties" },
+  { name: "Musanze", img: musanzeImg, count: "80+ properties" },
+  { name: "Huye", img: huyeImg, count: "60+ properties" },
+  { name: "Rubavu", img: rubavuImg, count: "45+ properties" },
+];
 
 function Index() {
   const navigate = useNavigate();
@@ -53,31 +77,59 @@ function Index() {
 
   return (
     <main className="min-h-screen bg-background">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-6">
-        <span className="text-xl font-bold tracking-tight text-foreground">Havenly</span>
-        <Link to="/listings" search={{}} className="text-sm font-medium text-primary hover:underline">
-          Browse all properties
-        </Link>
+      <header className="bg-header">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+          <span className="text-xl font-bold tracking-tight text-foreground">
+            Havenly <span className="text-primary">Rwanda</span>
+          </span>
+          <nav className="hidden items-center gap-7 text-sm font-medium text-foreground/85 md:flex">
+            <Link to="/listings" search={{}} className="hover:text-primary">
+              Browse Properties
+            </Link>
+            <Link to="/listings" search={{ deal: "rent" }} className="hover:text-primary">
+              Rent
+            </Link>
+            <Link to="/listings" search={{ deal: "sale" }} className="hover:text-primary">
+              Buy
+            </Link>
+          </nav>
+          <a
+            href="https://www.houseinrwanda.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            House in Rwanda
+          </a>
+        </div>
       </header>
 
-      <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-6 text-center">
-          <span className="inline-block rounded-full bg-secondary px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-secondary-foreground">
-            Rwanda's property finder
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden">
+        <img
+          src={heroImg}
+          alt="Green rolling hills of Rwanda at sunrise"
+          width={1920}
+          height={1080}
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-[image:var(--gradient-hero)]" />
+
+        <div className="mx-auto max-w-5xl px-5 pb-14 pt-12 text-center sm:pt-16">
+          <span className="inline-block rounded-full border border-primary/40 bg-primary/15 px-4 py-1.5 text-xs font-semibold text-foreground backdrop-blur">
+            🇷🇼 Rwanda's #1 Property Platform
           </span>
-          <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-6xl">
-            Tell us what you need. <span className="text-primary">We'll match the house.</span>
+          <h1 className="mt-7 font-display text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-6xl">
+            Find Your Dream Home
+            <br />
+            <span className="text-primary">in Rwanda</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
-            Fill in your requirements and see live listings from House in Rwanda — one click takes you to
-            the original advert.
+          <p className="mx-auto mt-5 max-w-xl text-base text-foreground/85">
+            Fill in your requirements below and we'll show you matching properties instantly.
           </p>
 
-          <form
-            onSubmit={submit}
-            className="mx-auto mt-10 rounded-3xl border border-border bg-card p-5 text-left shadow-[var(--shadow-card)] sm:p-7"
-          >
-            <div className="mb-5 inline-flex rounded-full bg-muted p-1">
+          <form onSubmit={submit} className="mt-9">
+            <div className="mx-auto mb-6 inline-flex rounded-full border border-border/60 bg-card/50 p-1 backdrop-blur">
               {(["rent", "sale"] as const).map((d) => (
                 <button
                   key={d}
@@ -86,8 +138,8 @@ function Index() {
                     setDeal(d);
                     setBudget("0");
                   }}
-                  className={`rounded-full px-6 py-2 text-sm font-semibold capitalize transition-colors ${
-                    deal === d ? "bg-primary text-primary-foreground" : "text-muted-foreground"
+                  className={`rounded-full px-8 py-2 text-sm font-semibold transition-colors ${
+                    deal === d ? "bg-primary text-primary-foreground" : "text-foreground/80"
                   }`}
                 >
                   {d === "rent" ? "Rent" : "Buy"}
@@ -95,90 +147,165 @@ function Index() {
               ))}
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  City
-                </span>
-                <select className={selectClass} value={city} onChange={(e) => setCity(e.target.value)}>
-                  <option value="">Any city</option>
-                  {cities.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </label>
+            <div className="rounded-3xl border border-border/60 bg-card/35 p-5 text-left shadow-[var(--shadow-card)] backdrop-blur-md sm:p-6">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <label className="block">
+                  <span className={labelClass}>
+                    <MapPin className="h-3.5 w-3.5" /> City
+                  </span>
+                  <select className={selectClass} value={city} onChange={(e) => setCity(e.target.value)}>
+                    <option value="">Any city</option>
+                    {cities.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Property type
-                </span>
-                <select className={selectClass} value={type} onChange={(e) => setType(e.target.value)}>
-                  <option value="">Any type</option>
-                  {propertyTypes.map((t) => (
-                    <option key={t} value={t} className="capitalize">
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                <label className="block">
+                  <span className={labelClass}>
+                    <HomeIcon className="h-3.5 w-3.5" /> Type
+                  </span>
+                  <select className={`${selectClass} capitalize`} value={type} onChange={(e) => setType(e.target.value)}>
+                    <option value="">Any type</option>
+                    {propertyTypes.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Bedrooms
-                </span>
-                <select className={selectClass} value={beds} onChange={(e) => setBeds(e.target.value)}>
-                  <option value="">Any</option>
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <option key={n} value={n}>
-                      {n}+ beds
-                    </option>
-                  ))}
-                </select>
-              </label>
+                <label className="block">
+                  <span className={labelClass}>
+                    <BedDouble className="h-3.5 w-3.5" /> Bedrooms
+                  </span>
+                  <select className={selectClass} value={beds} onChange={(e) => setBeds(e.target.value)}>
+                    <option value="">Any</option>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <option key={n} value={n}>
+                        {n}+ beds
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Budget
-                </span>
-                <select className={selectClass} value={budget} onChange={(e) => setBudget(e.target.value)}>
-                  {budgets.map((b, i) => (
-                    <option key={b.label} value={i}>
-                      {b.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                <label className="block">
+                  <span className={labelClass}>
+                    <DollarSign className="h-3.5 w-3.5" /> Budget
+                  </span>
+                  <select className={selectClass} value={budget} onChange={(e) => setBudget(e.target.value)}>
+                    {budgets.map((b, i) => (
+                      <option key={b.label} value={i}>
+                        {b.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-surface-light px-6 py-4 text-base font-semibold text-primary transition-transform hover:-translate-y-0.5"
+              >
+                <Search className="h-5 w-5" />
+                Search {deal === "rent" ? "Rentals" : "Properties for Sale"}
+              </button>
             </div>
-
-            <button
-              type="submit"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              <Search className="h-5 w-5" />
-              Show matching properties
-            </button>
           </form>
 
-          <div className="mt-14 grid gap-8 sm:grid-cols-3">
+          <div className="mt-10 flex flex-wrap items-start justify-center gap-10">
             {[
-              { icon: SlidersHorizontal, title: "Requirement-based", text: "Filters that match how you actually search." },
-              { icon: ShieldCheck, title: "Real adverts", text: `${listings.length} live properties from House in Rwanda.` },
-              { icon: Wallet, title: "Direct contact", text: "Every card links to the original listing page." },
-            ].map((f) => (
-              <div key={f.title} className="text-center">
-                <f.icon className="mx-auto h-6 w-6 text-primary" />
-                <h3 className="mt-3 font-semibold text-foreground">{f.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{f.text}</p>
+              { value: `${listings.length}+`, label: "Properties Listed" },
+              { value: "30+", label: "Cities Covered" },
+              { value: "4,500+", label: "Happy Renters & Buyers" },
+            ].map((s) => (
+              <div key={s.label} className="text-center">
+                <p className="text-2xl font-bold text-foreground">{s.value}</p>
+                <p className="text-xs text-foreground/75">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        Listings sourced from houseinrwanda.com
+      {/* Popular cities */}
+      <section className="bg-background py-16">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="text-center text-sm font-semibold text-primary">Across Rwanda</p>
+          <h2 className="mt-2 text-center font-display text-3xl font-bold text-foreground sm:text-4xl">
+            Popular Cities
+          </h2>
+
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {cityCards.map((c) => (
+              <Link
+                key={c.name}
+                to="/listings"
+                search={{ city: c.name }}
+                className="group relative block aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[3/2] lg:aspect-[4/5]"
+              >
+                <img
+                  src={c.img}
+                  alt={`${c.name}, Rwanda`}
+                  loading="lazy"
+                  width={800}
+                  height={1000}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+                <div className="absolute bottom-4 left-4">
+                  <p className="flex items-center gap-1.5 font-semibold text-foreground">
+                    <MapPin className="h-4 w-4" />
+                    {c.name}
+                  </p>
+                  <p className="text-xs text-foreground/80">{c.count}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why */}
+      <section className="border-t border-border bg-header py-16">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="text-center text-sm font-semibold text-primary">Why Havenly?</p>
+          <h2 className="mt-2 text-center font-display text-3xl font-bold text-foreground sm:text-4xl">
+            Rwanda's Most Trusted Platform
+          </h2>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              { icon: Search, title: "Easy to Search", text: "Powerful filters to find your perfect home fast." },
+              { icon: ShieldCheck, title: "Real Listings", text: "Every property links to its original advert on House in Rwanda." },
+              { icon: TrendingUp, title: "Best Prices", text: "Direct from owners and agents, no hidden fees." },
+            ].map((f) => (
+              <div key={f.title} className="rounded-2xl border border-border bg-card/60 p-8 text-center">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15">
+                  <f.icon className="h-5 w-5 text-primary" />
+                </span>
+                <h3 className="mt-5 font-semibold text-foreground">{f.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-surface-light py-10 text-surface-light-foreground">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="flex items-center gap-2 font-semibold">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+              <Building2 className="h-4 w-4 text-primary-foreground" />
+            </span>
+            Havenly Rwanda
+          </p>
+          <p className="mt-6 text-sm opacity-70">
+            © 2026 Havenly Rwanda. Listings sourced from houseinrwanda.com
+          </p>
+        </div>
       </footer>
     </main>
   );

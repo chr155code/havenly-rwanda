@@ -53,23 +53,26 @@ function Listings() {
 
   return (
     <main className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-          <Link to="/" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground">
+      <header className="bg-header">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+          <Link to="/" className="flex items-center gap-2 text-sm font-medium text-foreground/80 hover:text-primary">
             <ArrowLeft className="h-4 w-4" />
             New search
           </Link>
-          <span className="text-xl font-bold tracking-tight text-foreground">Havenly</span>
+          <span className="text-xl font-bold tracking-tight text-foreground">
+            Havenly <span className="text-primary">Rwanda</span>
+          </span>
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-5 py-8">
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+      <div className="mx-auto max-w-6xl px-5 py-10">
+        <h1 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
           {results.length} {results.length === 1 ? "property" : "properties"} match your requirements
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Tap any property to open its full advert on House in Rwanda.
         </p>
+
 
         <div className="mt-6 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-4">
           <select
