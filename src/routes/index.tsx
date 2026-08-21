@@ -93,14 +93,6 @@ function Index() {
               Buy
             </Link>
           </nav>
-          <a
-            href="https://www.houseinrwanda.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            House in Rwanda
-          </a>
         </div>
       </header>
 
