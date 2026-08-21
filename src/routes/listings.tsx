@@ -162,9 +162,10 @@ function Listings() {
         )}
       </div>
 
-      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        Listings sourced from houseinrwanda.com
+      <footer className="bg-surface-light py-10 text-center text-sm text-surface-light-foreground/70">
+        © 2026 Havenly Rwanda. Listings sourced from houseinrwanda.com
       </footer>
+
     </main>
   );
 }
