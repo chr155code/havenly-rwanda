@@ -1,0 +1,167 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import { ListingCard } from "@/components/ListingCard";
+import {
+  cities,
+  filterListings,
+  propertyTypes,
+  rentBudgets,
+  saleBudgets,
+  type Filters,
+} from "@/lib/listings";
+
+export const Route = createFileRoute("/listings")({
+  validateSearch: (search: Record<string, unknown>): Filters => ({
+    deal: typeof search.deal === "string" ? search.deal : undefined,
+    city: typeof search.city === "string" ? search.city : undefined,
+    type: typeof search.type === "string" ? search.type : undefined,
+    beds: search.beds ? Number(search.beds) : undefined,
+    min: search.min ? Number(search.min) : undefined,
+    max: search.max ? Number(search.max) : undefined,
+  }),
+  head: () => ({
+    meta: [
+      { title: "Matching Properties in Rwanda — Havenly" },
+      {
+        name: "description",
+        content:
+          "Houses, apartments and land in Rwanda matching your requirements, each linking to its House in Rwanda advert.",
+      },
+      { property: "og:title", content: "Matching Properties in Rwanda — Havenly" },
+      {
+        property: "og:description",
+        content: "Browse Rwandan rentals and properties for sale filtered by city, type, bedrooms and budget.",
+      },
+    ],
+  }),
+  component: Listings,
+});
+
+const selectClass =
+  "rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-card-foreground outline-none focus:border-primary";
+
+function Listings() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const results = filterListings(search);
+  const budgets = search.deal === "sale" ? saleBudgets : rentBudgets;
+
+  const update = (patch: Partial<Filters>) =>
+    navigate({ search: (prev) => ({ ...prev, ...patch }) });
+
+  const budgetIndex = budgets.findIndex((b) => b.min === search.min && b.max === search.max);
+
+  return (
+    <main className="min-h-screen bg-background">
+      <header className="border-b border-border">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+          <Link to="/" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="h-4 w-4" />
+            New search
+          </Link>
+          <span className="text-xl font-bold tracking-tight text-foreground">Havenly</span>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-6xl px-5 py-8">
+        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+          {results.length} {results.length === 1 ? "property" : "properties"} match your requirements
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Tap any property to open its full advert on House in Rwanda.
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-4">
+          <select
+            className={selectClass}
+            value={search.deal ?? ""}
+            onChange={(e) => update({ deal: e.target.value || undefined, min: undefined, max: undefined })}
+          >
+            <option value="">Rent & Buy</option>
+            <option value="rent">Rent</option>
+            <option value="sale">Buy</option>
+          </select>
+
+          <select
+            className={selectClass}
+            value={search.city ?? ""}
+            onChange={(e) => update({ city: e.target.value || undefined })}
+          >
+            <option value="">Any city</option>
+            {cities.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+
+          <select
+            className={`${selectClass} capitalize`}
+            value={search.type ?? ""}
+            onChange={(e) => update({ type: e.target.value || undefined })}
+          >
+            <option value="">Any type</option>
+            {propertyTypes.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+
+          <select
+            className={selectClass}
+            value={search.beds ?? ""}
+            onChange={(e) => update({ beds: e.target.value ? Number(e.target.value) : undefined })}
+          >
+            <option value="">Any bedrooms</option>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>
+                {n}+ beds
+              </option>
+            ))}
+          </select>
+
+          <select
+            className={selectClass}
+            value={budgetIndex >= 0 ? budgetIndex : 0}
+            onChange={(e) => {
+              const b = budgets[Number(e.target.value)];
+              update({ min: b?.min, max: b?.max });
+            }}
+          >
+            {budgets.map((b, i) => (
+              <option key={b.label} value={i}>
+                {b.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {results.length === 0 ? (
+          <div className="mt-16 text-center">
+            <p className="text-lg font-semibold text-foreground">No properties match those requirements</p>
+            <p className="mt-2 text-sm text-muted-foreground">Try widening your budget, city or bedrooms.</p>
+            <a
+              href="https://www.houseinrwanda.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+            >
+              Search on House in Rwanda
+            </a>
+          </div>
+        ) : (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map((l) => (
+              <ListingCard key={l.id} listing={l} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
+        Listings sourced from houseinrwanda.com
+      </footer>
+    </main>
+  );
+}
