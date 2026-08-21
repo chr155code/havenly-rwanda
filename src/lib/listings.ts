@@ -23,12 +23,12 @@ export const cities = Array.from(new Set(listings.map((l) => l.city))).sort();
 export const propertyTypes = Array.from(new Set(listings.map((l) => l.type))).sort();
 
 export type Filters = {
-  deal?: string; // rent | sale
-  city?: string;
-  type?: string;
-  beds?: number;
-  min?: number;
-  max?: number;
+  deal?: string | undefined; // rent | sale
+  city?: string | undefined;
+  type?: string | undefined;
+  beds?: number | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
 };
 
 const isRent = (l: Listing) => l.transaction.includes("rent");
@@ -51,7 +51,9 @@ export function formatPrice(l: Listing) {
   return `${amount} ${unit}${isRent(l) ? " / month" : ""}`;
 }
 
-export const rentBudgets = [
+export type Budget = { label: string; min: number | undefined; max: number | undefined };
+
+export const rentBudgets: Budget[] = [
   { label: "Any price", min: undefined, max: undefined },
   { label: "Under 500K / mo", min: undefined, max: 500_000 },
   { label: "500K – 1M / mo", min: 500_000, max: 1_000_000 },
@@ -60,7 +62,7 @@ export const rentBudgets = [
   { label: "Above 5M / mo", min: 5_000_000, max: undefined },
 ];
 
-export const saleBudgets = [
+export const saleBudgets: Budget[] = [
   { label: "Any price", min: undefined, max: undefined },
   { label: "Under 100M", min: undefined, max: 100_000_000 },
   { label: "100M – 250M", min: 100_000_000, max: 250_000_000 },

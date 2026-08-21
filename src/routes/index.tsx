@@ -37,7 +37,7 @@ function Index() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const b = budgets[Number(budget)] ?? budgets[0];
+    const b = budgets[Number(budget)] ?? budgets[0]!;
     navigate({
       to: "/listings",
       search: {

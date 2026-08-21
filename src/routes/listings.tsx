@@ -12,12 +12,12 @@ import {
 
 export const Route = createFileRoute("/listings")({
   validateSearch: (search: Record<string, unknown>): Filters => ({
-    deal: typeof search.deal === "string" ? search.deal : undefined,
-    city: typeof search.city === "string" ? search.city : undefined,
-    type: typeof search.type === "string" ? search.type : undefined,
-    beds: search.beds ? Number(search.beds) : undefined,
-    min: search.min ? Number(search.min) : undefined,
-    max: search.max ? Number(search.max) : undefined,
+    deal: typeof search["deal"] === "string" ? search["deal"] : undefined,
+    city: typeof search["city"] === "string" ? search["city"] : undefined,
+    type: typeof search["type"] === "string" ? search["type"] : undefined,
+    beds: search["beds"] ? Number(search["beds"]) : undefined,
+    min: search["min"] ? Number(search["min"]) : undefined,
+    max: search["max"] ? Number(search["max"]) : undefined,
   }),
   head: () => ({
     meta: [
@@ -44,12 +44,12 @@ function Listings() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const results = filterListings(search);
-  const budgets = search.deal === "sale" ? saleBudgets : rentBudgets;
+  const budgets = search["deal"] === "sale" ? saleBudgets : rentBudgets;
 
   const update = (patch: Partial<Filters>) =>
     navigate({ search: (prev) => ({ ...prev, ...patch }) });
 
-  const budgetIndex = budgets.findIndex((b) => b.min === search.min && b.max === search.max);
+  const budgetIndex = budgets.findIndex((b) => b.min === search["min"] && b.max === search["max"]);
 
   return (
     <main className="min-h-screen bg-background">
@@ -74,7 +74,7 @@ function Listings() {
         <div className="mt-6 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-4">
           <select
             className={selectClass}
-            value={search.deal ?? ""}
+            value={search["deal"] ?? ""}
             onChange={(e) => update({ deal: e.target.value || undefined, min: undefined, max: undefined })}
           >
             <option value="">Rent & Buy</option>
@@ -84,7 +84,7 @@ function Listings() {
 
           <select
             className={selectClass}
-            value={search.city ?? ""}
+            value={search["city"] ?? ""}
             onChange={(e) => update({ city: e.target.value || undefined })}
           >
             <option value="">Any city</option>
@@ -97,7 +97,7 @@ function Listings() {
 
           <select
             className={`${selectClass} capitalize`}
-            value={search.type ?? ""}
+            value={search["type"] ?? ""}
             onChange={(e) => update({ type: e.target.value || undefined })}
           >
             <option value="">Any type</option>
@@ -110,7 +110,7 @@ function Listings() {
 
           <select
             className={selectClass}
-            value={search.beds ?? ""}
+            value={search["beds"] ?? ""}
             onChange={(e) => update({ beds: e.target.value ? Number(e.target.value) : undefined })}
           >
             <option value="">Any bedrooms</option>
