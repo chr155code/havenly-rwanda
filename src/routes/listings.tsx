@@ -59,7 +59,8 @@ function Listings() {
             <ArrowLeft className="h-4 w-4" />
             New search
           </Link>
-          <span className="text-xl font-bold tracking-tight text-foreground">
+          <span className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground">
+            <img src={logoImg.url} alt="Havenly Rwanda logo" width={36} height={36} className="h-9 w-9" />
             Havenly <span className="text-primary">Rwanda</span>
           </span>
         </div>
