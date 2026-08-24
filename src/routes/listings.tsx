@@ -9,6 +9,7 @@ import {
   saleBudgets,
   type Filters,
 } from "@/lib/listings";
+import logoImg from "@/assets/havenly-logo.png.asset.json";
 
 export const Route = createFileRoute("/listings")({
   validateSearch: (search: Record<string, unknown>): Filters => ({
