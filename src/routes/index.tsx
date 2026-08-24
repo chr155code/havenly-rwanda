@@ -16,6 +16,7 @@ import kigaliImg from "@/assets/city-kigali.jpg";
 import musanzeImg from "@/assets/city-musanze.jpg";
 import huyeImg from "@/assets/city-huye.jpg";
 import rubavuImg from "@/assets/city-rubavu.jpg";
+import logoImg from "@/assets/havenly-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -79,7 +80,8 @@ function Index() {
     <main className="min-h-screen bg-background">
       <header className="bg-header">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <span className="text-xl font-bold tracking-tight text-foreground">
+          <span className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground">
+            <img src={logoImg.url} alt="Havenly Rwanda logo" width={36} height={36} className="h-9 w-9" />
             Havenly <span className="text-primary">Rwanda</span>
           </span>
           <nav className="hidden items-center gap-7 text-sm font-medium text-foreground/85 md:flex">
