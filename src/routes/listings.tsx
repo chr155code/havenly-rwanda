@@ -1,17 +1,36 @@
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, RefreshCw } from "lucide-react";
 import { ListingCard } from "@/components/ListingCard";
 import {
-  cities,
   filterListings,
-  propertyTypes,
   rentBudgets,
   saleBudgets,
   type Filters,
+  type Listing,
 } from "@/lib/listings";
+import { getListings } from "@/lib/listings.functions";
 import logoImg from "@/assets/havenly-logo.png.asset.json";
 
+const listingsQuery = queryOptions({
+  queryKey: ["listings"],
+  queryFn: () => getListings(),
+  staleTime: 5 * 60 * 1000,
+  refetchOnWindowFocus: true,
+});
+
 export const Route = createFileRoute("/listings")({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(listingsQuery);
+  },
+  errorComponent: ({ error }) => (
+    <div role="alert" className="p-10 text-center text-sm text-muted-foreground">
+      {error.message}
+    </div>
+  ),
+  notFoundComponent: () => (
+    <div className="p-10 text-center text-sm text-muted-foreground">There is no match to your search</div>
+  ),
   validateSearch: (search: Record<string, unknown>): Filters => ({
     deal: typeof search["deal"] === "string" ? search["deal"] : undefined,
     city: typeof search["city"] === "string" ? search["city"] : undefined,
@@ -44,7 +63,11 @@ const selectClass =
 function Listings() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const results = filterListings(search);
+  const { data, isFetching, refetch } = useSuspenseQuery(listingsQuery);
+  const all = data.listings as Listing[];
+  const cities = Array.from(new Set(all.map((l) => l.city))).sort();
+  const propertyTypes = Array.from(new Set(all.map((l) => l.type))).sort();
+  const results = filterListings(search, all);
   const budgets = search["deal"] === "sale" ? saleBudgets : rentBudgets;
 
   const update = (patch: Partial<Filters>) =>
@@ -71,9 +94,18 @@ function Listings() {
         <h1 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
           {results.length} {results.length === 1 ? "property" : "properties"} match your requirements
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Tap any property to open its full advert on House in Rwanda.
-        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+          <p>Tap any property to open its full advert on House in Rwanda.</p>
+          <button
+            type="button"
+            onClick={() => void refetch()}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-foreground/80 hover:border-primary hover:text-primary"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin" : ""}`} />
+            {isFetching ? "Checking House in Rwanda…" : `${all.length} listings · auto-updated`}
+          </button>
+        </div>
+
 
 
         <div className="mt-6 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-4">
