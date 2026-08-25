@@ -63,7 +63,11 @@ const selectClass =
 function Listings() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const results = filterListings(search);
+  const { data, isFetching, refetch } = useSuspenseQuery(listingsQuery);
+  const all = data.listings as Listing[];
+  const cities = Array.from(new Set(all.map((l) => l.city))).sort();
+  const propertyTypes = Array.from(new Set(all.map((l) => l.type))).sort();
+  const results = filterListings(search, all);
   const budgets = search["deal"] === "sale" ? saleBudgets : rentBudgets;
 
   const update = (patch: Partial<Filters>) =>
