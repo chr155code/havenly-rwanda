@@ -94,9 +94,18 @@ function Listings() {
         <h1 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
           {results.length} {results.length === 1 ? "property" : "properties"} match your requirements
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Tap any property to open its full advert on House in Rwanda.
-        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+          <p>Tap any property to open its full advert on House in Rwanda.</p>
+          <button
+            type="button"
+            onClick={() => void refetch()}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-foreground/80 hover:border-primary hover:text-primary"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin" : ""}`} />
+            {isFetching ? "Checking House in Rwanda…" : `${all.length} listings · auto-updated`}
+          </button>
+        </div>
+
 
 
         <div className="mt-6 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-4">
