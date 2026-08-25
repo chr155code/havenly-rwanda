@@ -33,8 +33,8 @@ export type Filters = {
 
 const isRent = (l: Listing) => l.transaction.includes("rent");
 
-export function filterListings(f: Filters): Listing[] {
-  return listings
+export function filterListings(f: Filters, source: Listing[] = listings): Listing[] {
+  return source
     .filter((l) => (f.deal === "rent" ? isRent(l) : f.deal === "sale" ? !isRent(l) : true))
     .filter((l) => (f.city ? l.city === f.city : true))
     .filter((l) => (f.type ? l.type === f.type : true))
