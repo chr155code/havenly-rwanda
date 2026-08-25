@@ -1,17 +1,36 @@
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, RefreshCw } from "lucide-react";
 import { ListingCard } from "@/components/ListingCard";
 import {
-  cities,
   filterListings,
-  propertyTypes,
   rentBudgets,
   saleBudgets,
   type Filters,
+  type Listing,
 } from "@/lib/listings";
+import { getListings } from "@/lib/listings.functions";
 import logoImg from "@/assets/havenly-logo.png.asset.json";
 
+const listingsQuery = queryOptions({
+  queryKey: ["listings"],
+  queryFn: () => getListings(),
+  staleTime: 5 * 60 * 1000,
+  refetchOnWindowFocus: true,
+});
+
 export const Route = createFileRoute("/listings")({
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(listingsQuery);
+  },
+  errorComponent: ({ error }) => (
+    <div role="alert" className="p-10 text-center text-sm text-muted-foreground">
+      {error.message}
+    </div>
+  ),
+  notFoundComponent: () => (
+    <div className="p-10 text-center text-sm text-muted-foreground">There is no match to your search</div>
+  ),
   validateSearch: (search: Record<string, unknown>): Filters => ({
     deal: typeof search["deal"] === "string" ? search["deal"] : undefined,
     city: typeof search["city"] === "string" ? search["city"] : undefined,
