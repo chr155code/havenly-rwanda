@@ -14,7 +14,102 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          notify_email: boolean
+          notify_sms: boolean
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          notify_email?: boolean
+          notify_sms?: boolean
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          notify_email?: boolean
+          notify_sms?: boolean
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      saved_properties: {
+        Row: {
+          bedrooms: number | null
+          city: string | null
+          created_at: string
+          currency: string | null
+          id: string
+          image: string | null
+          last_checked_at: string | null
+          last_notified_at: string | null
+          last_price: number | null
+          listing_id: string
+          location: string | null
+          saved_price: number | null
+          status: string
+          title: string
+          transaction: string | null
+          type: string | null
+          url: string
+          user_id: string
+        }
+        Insert: {
+          bedrooms?: number | null
+          city?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          image?: string | null
+          last_checked_at?: string | null
+          last_notified_at?: string | null
+          last_price?: number | null
+          listing_id: string
+          location?: string | null
+          saved_price?: number | null
+          status?: string
+          title: string
+          transaction?: string | null
+          type?: string | null
+          url: string
+          user_id: string
+        }
+        Update: {
+          bedrooms?: number | null
+          city?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          image?: string | null
+          last_checked_at?: string | null
+          last_notified_at?: string | null
+          last_price?: number | null
+          listing_id?: string
+          location?: string | null
+          saved_price?: number | null
+          status?: string
+          title?: string
+          transaction?: string | null
+          type?: string | null
+          url?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
