@@ -1,4 +1,5 @@
 import raw from "@/data/listings.json";
+import { provinceOf } from "./provinces";
 
 export type Listing = {
   id: string;
