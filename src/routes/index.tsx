@@ -10,12 +10,13 @@ import {
   DollarSign,
   Building2,
 } from "lucide-react";
-import { cities, propertyTypes, rentBudgets, saleBudgets, listings } from "@/lib/listings";
+import { propertyTypes, rentBudgets, saleBudgets, listings } from "@/lib/listings";
 import heroImg from "@/assets/hero-rwanda.jpg";
 import kigaliImg from "@/assets/city-kigali.jpg";
 import musanzeImg from "@/assets/city-musanze.jpg";
 import huyeImg from "@/assets/city-huye.jpg";
 import rubavuImg from "@/assets/city-rubavu.jpg";
+import { provinces } from "@/lib/provinces";
 import logoImg from "@/assets/havenly-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -43,17 +44,18 @@ const selectClass =
 const labelClass =
   "mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground";
 
-const cityCards = [
-  { name: "Kigali", img: kigaliImg, count: "500+ properties" },
-  { name: "Musanze", img: musanzeImg, count: "80+ properties" },
-  { name: "Huye", img: huyeImg, count: "60+ properties" },
-  { name: "Rubavu", img: rubavuImg, count: "45+ properties" },
+const provinceCards = [
+  { name: "Kigali City", img: kigaliImg, blurb: "Gasabo · Kicukiro · Nyarugenge" },
+  { name: "Northern", img: musanzeImg, blurb: "Musanze · Burera · Gicumbi" },
+  { name: "Southern", img: huyeImg, blurb: "Huye · Muhanga · Nyanza" },
+  { name: "Eastern", img: heroImg, blurb: "Bugesera · Rwamagana · Kayonza" },
+  { name: "Western", img: rubavuImg, blurb: "Rubavu · Karongi · Rusizi" },
 ];
 
 function Index() {
   const navigate = useNavigate();
   const [deal, setDeal] = useState<"rent" | "sale">("rent");
-  const [city, setCity] = useState("");
+  const [province, setProvince] = useState("");
   const [type, setType] = useState("");
   const [beds, setBeds] = useState("");
   const [budget, setBudget] = useState("0");
@@ -67,7 +69,7 @@ function Index() {
       to: "/listings",
       search: {
         deal,
-        city: city || undefined,
+        province: province || undefined,
         type: type || undefined,
         beds: beds ? Number(beds) : undefined,
         min: b.min,
@@ -145,13 +147,13 @@ function Index() {
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <label className="block">
                   <span className={labelClass}>
-                    <MapPin className="h-3.5 w-3.5" /> City
+                    <MapPin className="h-3.5 w-3.5" /> Province
                   </span>
-                  <select className={selectClass} value={city} onChange={(e) => setCity(e.target.value)}>
-                    <option value="">Any city</option>
-                    {cities.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
+                  <select className={selectClass} value={province} onChange={(e) => setProvince(e.target.value)}>
+                    <option value="">Any province</option>
+                    {provinces.map((p) => (
+                      <option key={p} value={p}>
+                        {p}
                       </option>
                     ))}
                   </select>
@@ -212,7 +214,7 @@ function Index() {
           <div className="mt-10 flex flex-wrap items-start justify-center gap-10">
             {[
               { value: `${listings.length}+`, label: "Properties Listed" },
-              { value: "30+", label: "Cities Covered" },
+              { value: "5", label: "Provinces Covered" },
               { value: "4,500+", label: "Happy Renters & Buyers" },
             ].map((s) => (
               <div key={s.label} className="text-center">
@@ -229,20 +231,20 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5">
           <p className="text-center text-sm font-semibold text-primary">Across Rwanda</p>
           <h2 className="mt-2 text-center font-display text-3xl font-bold text-foreground sm:text-4xl">
-            Popular Cities
+            Browse by Province
           </h2>
 
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {cityCards.map((c) => (
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {provinceCards.map((c) => (
               <Link
                 key={c.name}
                 to="/listings"
-                search={{ city: c.name }}
+                search={{ province: c.name }}
                 className="group relative block aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[3/2] lg:aspect-[4/5]"
               >
                 <img
                   src={c.img}
-                  alt={`${c.name}, Rwanda`}
+                  alt={`${c.name} Province, Rwanda`}
                   loading="lazy"
                   width={800}
                   height={1000}
@@ -254,7 +256,7 @@ function Index() {
                     <MapPin className="h-4 w-4" />
                     {c.name}
                   </p>
-                  <p className="text-xs text-foreground/80">{c.count}</p>
+                  <p className="text-xs text-foreground/80">{c.blurb}</p>
                 </div>
               </Link>
             ))}
