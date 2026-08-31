@@ -9,6 +9,7 @@ import {
   type Filters,
   type Listing,
 } from "@/lib/listings";
+import { provinces, districtsInProvince } from "@/lib/provinces";
 import { getListings } from "@/lib/listings.functions";
 import logoImg from "@/assets/havenly-logo.png.asset.json";
 
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/listings")({
   ),
   validateSearch: (search: Record<string, unknown>): Filters => ({
     deal: typeof search["deal"] === "string" ? search["deal"] : undefined,
+    province: typeof search["province"] === "string" ? search["province"] : undefined,
     city: typeof search["city"] === "string" ? search["city"] : undefined,
     type: typeof search["type"] === "string" ? search["type"] : undefined,
     beds: search["beds"] ? Number(search["beds"]) : undefined,
@@ -65,7 +67,8 @@ function Listings() {
   const navigate = Route.useNavigate();
   const { data, isFetching, refetch } = useSuspenseQuery(listingsQuery);
   const all = data.listings as Listing[];
-  const cities = Array.from(new Set(all.map((l) => l.city))).sort();
+  const province = search["province"];
+  const districts = province ? districtsInProvince(all, province) : [];
   const propertyTypes = Array.from(new Set(all.map((l) => l.type))).sort();
   const results = filterListings(search, all);
   const budgets = search["deal"] === "sale" ? saleBudgets : rentBudgets;
@@ -121,13 +124,13 @@ function Listings() {
 
           <select
             className={selectClass}
-            value={search["city"] ?? ""}
-            onChange={(e) => update({ city: e.target.value || undefined })}
+            value={province ?? ""}
+            onChange={(e) => update({ province: e.target.value || undefined, city: undefined })}
           >
-            <option value="">Any city</option>
-            {cities.map((c) => (
-              <option key={c} value={c}>
-                {c}
+            <option value="">Any province</option>
+            {provinces.map((p) => (
+              <option key={p} value={p}>
+                {p}
               </option>
             ))}
           </select>
@@ -173,6 +176,39 @@ function Listings() {
             ))}
           </select>
         </div>
+
+        {province && districts.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {province} districts
+            </span>
+            <button
+              type="button"
+              onClick={() => update({ city: undefined })}
+              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                !search["city"]
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border text-foreground/80 hover:border-primary"
+              }`}
+            >
+              All
+            </button>
+            {districts.map((d) => (
+              <button
+                key={d.city}
+                type="button"
+                onClick={() => update({ city: d.city })}
+                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  search["city"] === d.city
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border text-foreground/80 hover:border-primary"
+                }`}
+              >
+                {d.city} ({d.count})
+              </button>
+            ))}
+          </div>
+        )}
 
         {results.length === 0 ? (
           <div className="mt-16 text-center">

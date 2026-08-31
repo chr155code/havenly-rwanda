@@ -1,4 +1,5 @@
 import raw from "@/data/listings.json";
+import { provinceOf } from "./provinces";
 
 export type Listing = {
   id: string;
@@ -24,6 +25,7 @@ export const propertyTypes = Array.from(new Set(listings.map((l) => l.type))).so
 
 export type Filters = {
   deal?: string | undefined; // rent | sale
+  province?: string | undefined;
   city?: string | undefined;
   type?: string | undefined;
   beds?: number | undefined;
@@ -36,6 +38,7 @@ const isRent = (l: Listing) => l.transaction.includes("rent");
 export function filterListings(f: Filters, source: Listing[] = listings): Listing[] {
   return source
     .filter((l) => (f.deal === "rent" ? isRent(l) : f.deal === "sale" ? !isRent(l) : true))
+    .filter((l) => (f.province ? provinceOf(l) === f.province : true))
     .filter((l) => (f.city ? l.city === f.city : true))
     .filter((l) => (f.type ? l.type === f.type : true))
     .filter((l) => (f.beds ? (l.bedrooms ?? 0) >= f.beds : true))
