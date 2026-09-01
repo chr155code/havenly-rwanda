@@ -18,6 +18,7 @@ import huyeImg from "@/assets/city-huye.jpg";
 import rubavuImg from "@/assets/city-rubavu.jpg";
 import { provinces } from "@/lib/provinces";
 import logoImg from "@/assets/havenly-logo.png.asset.json";
+import { AuthNav } from "@/components/AuthNav";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -86,17 +87,20 @@ function Index() {
             <img src={logoImg.url} alt="Havenly Rwanda logo" width={36} height={36} className="h-9 w-9" />
             Havenly <span className="text-primary">Rwanda</span>
           </span>
-          <nav className="hidden items-center gap-7 text-sm font-medium text-foreground/85 md:flex">
-            <Link to="/listings" search={{}} className="hover:text-primary">
-              Browse Properties
-            </Link>
-            <Link to="/listings" search={{ deal: "rent" }} className="hover:text-primary">
-              Rent
-            </Link>
-            <Link to="/listings" search={{ deal: "sale" }} className="hover:text-primary">
-              Buy
-            </Link>
-          </nav>
+          <div className="flex items-center gap-5">
+            <nav className="hidden items-center gap-7 text-sm font-medium text-foreground/85 md:flex">
+              <Link to="/listings" search={{}} className="hover:text-primary">
+                Browse Properties
+              </Link>
+              <Link to="/listings" search={{ deal: "rent" }} className="hover:text-primary">
+                Rent
+              </Link>
+              <Link to="/listings" search={{ deal: "sale" }} className="hover:text-primary">
+                Buy
+              </Link>
+            </nav>
+            <AuthNav />
+          </div>
         </div>
       </header>
 
