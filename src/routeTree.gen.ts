@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ListingsRouteImport } from './routes/listings'
 import { Route as AuthenticatedSavedRouteImport } from './routes/_authenticated/saved'
+import { Route as ApiPublicHooksCheckSavedRouteImport } from './routes/api/public/hooks/check-saved'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -39,18 +40,26 @@ const AuthenticatedSavedRoute = AuthenticatedSavedRouteImport.update({
   path: '/saved',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicHooksCheckSavedRoute =
+  ApiPublicHooksCheckSavedRouteImport.update({
+    id: '/api/public/hooks/check-saved',
+    path: '/api/public/hooks/check-saved',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/listings': typeof ListingsRoute
   '/saved': typeof AuthenticatedSavedRoute
+  '/api/public/hooks/check-saved': typeof ApiPublicHooksCheckSavedRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/listings': typeof ListingsRoute
   '/saved': typeof AuthenticatedSavedRoute
+  '/api/public/hooks/check-saved': typeof ApiPublicHooksCheckSavedRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -59,12 +68,14 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/listings': typeof ListingsRoute
   '/_authenticated/saved': typeof AuthenticatedSavedRoute
+  '/api/public/hooks/check-saved': typeof ApiPublicHooksCheckSavedRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/listings' | '/saved'
+  fullPaths:
+    '/' | '/auth' | '/listings' | '/saved' | '/api/public/hooks/check-saved'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/listings' | '/saved'
+  to: '/' | '/auth' | '/listings' | '/saved' | '/api/public/hooks/check-saved'
   id:
     | '__root__'
     | '/'
@@ -72,6 +83,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/listings'
     | '/_authenticated/saved'
+    | '/api/public/hooks/check-saved'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -79,6 +91,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ListingsRoute: typeof ListingsRoute
+  ApiPublicHooksCheckSavedRoute: typeof ApiPublicHooksCheckSavedRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -118,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSavedRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/hooks/check-saved': {
+      id: '/api/public/hooks/check-saved'
+      path: '/api/public/hooks/check-saved'
+      fullPath: '/api/public/hooks/check-saved'
+      preLoaderRoute: typeof ApiPublicHooksCheckSavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -137,6 +157,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ListingsRoute: ListingsRoute,
+  ApiPublicHooksCheckSavedRoute: ApiPublicHooksCheckSavedRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
