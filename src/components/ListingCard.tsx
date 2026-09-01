@@ -1,5 +1,6 @@
 import { BedDouble, Bath, MapPin, ArrowUpRight } from "lucide-react";
 import { formatPrice, type Listing } from "@/lib/listings";
+import { SaveButton } from "@/components/SaveButton";
 
 export function ListingCard({ listing }: { listing: Listing }) {
   return (
