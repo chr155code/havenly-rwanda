@@ -25,6 +25,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
         <span className="absolute right-3 top-3 rounded-full bg-card/90 px-3 py-1 text-xs font-medium capitalize text-card-foreground">
           {listing.type}
         </span>
+        <SaveButton listing={listing} />
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
