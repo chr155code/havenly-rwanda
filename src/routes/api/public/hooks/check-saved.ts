@@ -51,13 +51,14 @@ export const Route = createFileRoute("/api/public/hooks/check-saved")({
           const priceMoved = match && nextPrice !== null && Number(row.last_price) !== Number(nextPrice);
           const statusMoved = row.status !== nextStatus;
 
-          const patch: Record<string, unknown> = { last_checked_at: now };
-          if (priceMoved) patch["last_price"] = nextPrice;
-          if (statusMoved) patch["status"] = nextStatus;
-          if (priceMoved || statusMoved) {
-            patch["last_notified_at"] = now;
-            changed += 1;
-          }
+          const notify = Boolean(priceMoved || statusMoved);
+          if (notify) changed += 1;
+          const patch = {
+            last_checked_at: now,
+            ...(priceMoved ? { last_price: Number(nextPrice) } : {}),
+            ...(statusMoved ? { status: nextStatus } : {}),
+            ...(notify ? { last_notified_at: now } : {}),
+          };
 
           await supabaseAdmin.from("saved_properties").update(patch).eq("id", row.id);
         }
