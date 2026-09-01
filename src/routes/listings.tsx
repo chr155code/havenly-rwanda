@@ -12,6 +12,7 @@ import {
 import { provinces, districtsInProvince } from "@/lib/provinces";
 import { getListings } from "@/lib/listings.functions";
 import logoImg from "@/assets/havenly-logo.png.asset.json";
+import { AuthNav } from "@/components/AuthNav";
 
 const listingsQuery = queryOptions({
   queryKey: ["listings"],
