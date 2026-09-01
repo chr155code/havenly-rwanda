@@ -18,6 +18,7 @@ import huyeImg from "@/assets/city-huye.jpg";
 import rubavuImg from "@/assets/city-rubavu.jpg";
 import { provinces } from "@/lib/provinces";
 import logoImg from "@/assets/havenly-logo.png.asset.json";
+import { AuthNav } from "@/components/AuthNav";
 
 export const Route = createFileRoute("/")({
   head: () => ({
