@@ -59,13 +59,13 @@ function Index() {
   const [deal, setDeal] = useState<"rent" | "sale">("rent");
   const [province, setProvince] = useState("");
   const [type, setType] = useState("");
-  const [beds, setBeds] = useState("");
-const [budget, setBudget] = useState("0");
+const [beds, setBeds] = useState("");
+  const [budget, setBudget] = useState("0");
   const [error, setError] = useState("");
 
-  const budgets = deal === "rent" ? rentBudgets : saleBudgets;
+const budgets = deal === "rent" ? rentBudgets : saleBudgets;
 
-const submit = (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!type && !beds && budget === "0") {
       setError("Please choose a property type, number of bedrooms or a budget first — tell us what you really want.");
@@ -210,9 +210,9 @@ const submit = (e: React.FormEvent) => {
                     ))}
                   </select>
                 </label>
-              </div>
+</div>
 
-<button
+              <button
                 type="submit"
                 className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-surface-light px-6 py-4 text-base font-semibold text-primary transition-transform hover:-translate-y-0.5"
               >
