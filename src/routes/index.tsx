@@ -209,8 +209,8 @@ const budgets = deal === "rent" ? rentBudgets : saleBudgets;
                       </option>
                     ))}
                   </select>
-                </label>
-</div>
+</label>
+              </div>
 
               <button
                 type="submit"
