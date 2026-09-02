@@ -59,11 +59,11 @@ function Index() {
   const [deal, setDeal] = useState<"rent" | "sale">("rent");
   const [province, setProvince] = useState("");
   const [type, setType] = useState("");
-const [beds, setBeds] = useState("");
+  const [beds, setBeds] = useState("");
   const [budget, setBudget] = useState("0");
   const [error, setError] = useState("");
 
-const budgets = deal === "rent" ? rentBudgets : saleBudgets;
+  const budgets = deal === "rent" ? rentBudgets : saleBudgets;
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
