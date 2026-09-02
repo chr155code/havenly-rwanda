@@ -9,19 +9,24 @@ export const Route = createFileRoute("/api/public/hooks/check-saved")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const secret = process.env["LOVABLE_CRON_SECRET"];
         const provided =
           request.headers.get("x-cron-secret") ??
           request.headers.get("authorization")?.replace("Bearer ", "");
-        if (!secret || provided !== secret) {
+
+        const { fetchLiveListings } = await import("@/lib/hir.server");
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+        const { data: tokenRow } = await supabaseAdmin
+          .from("app_secrets")
+          .select("value")
+          .eq("key", "cron_token")
+          .maybeSingle();
+        if (!provided || !tokenRow?.value || provided !== tokenRow.value) {
           return new Response(JSON.stringify({ error: "Unauthorized" }), {
             status: 401,
             headers: { "Content-Type": "application/json" },
           });
         }
-
-        const { fetchLiveListings } = await import("@/lib/hir.server");
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
         const live = await fetchLiveListings();
         if (live.length === 0) {
