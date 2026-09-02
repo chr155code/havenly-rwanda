@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
+  AlertCircle,
   Search,
   ShieldCheck,
   TrendingUp,
@@ -60,11 +61,17 @@ function Index() {
   const [type, setType] = useState("");
   const [beds, setBeds] = useState("");
   const [budget, setBudget] = useState("0");
+  const [error, setError] = useState("");
 
   const budgets = deal === "rent" ? rentBudgets : saleBudgets;
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!type && !beds && budget === "0") {
+      setError("Please choose a property type, number of bedrooms or a budget first — tell us what you really want.");
+      return;
+    }
+    setError("");
     const b = budgets[Number(budget)] ?? budgets[0]!;
     navigate({
       to: "/listings",
@@ -202,7 +209,7 @@ function Index() {
                       </option>
                     ))}
                   </select>
-                </label>
+</label>
               </div>
 
               <button
@@ -212,6 +219,16 @@ function Index() {
                 <Search className="h-5 w-5" />
                 Search {deal === "rent" ? "Rentals" : "Properties for Sale"}
               </button>
+
+              {error && (
+                <div
+                  role="alert"
+                  className="mt-4 flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-left text-sm font-medium text-destructive"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  {error}
+                </div>
+              )}
             </div>
           </form>
 
