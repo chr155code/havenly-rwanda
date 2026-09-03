@@ -48,7 +48,7 @@ function cityAndArea(location: string | null): { city: string; area: string } {
   return { city: city || "Rwanda", area };
 }
 
-function parsePage(html: string): Listing[] {
+export function parsePage(html: string): Listing[] {
   const out: Listing[] = [];
   const articles = html.split("<article ").slice(1);
 
