@@ -1,0 +1,47 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { coveredBySavedChecker, mergeListings, sourceOf } from "./listing-sources";
+import { parseHomeRwanda, parseZiinga } from "./partner-listings.server";
+
+test("each requested website is identified from its own advert URL", () => {
+  assert.equal(sourceOf("https://www.houseinrwanda.com/property/rent/house/home")?.name, "House in Rwanda");
+  assert.equal(sourceOf("https://www.ziinga.rw/property/home")?.name, "Ziinga");
+  assert.equal(sourceOf("https://www.homerwanda.com/property/home/")?.name, "Home Rwanda");
+  assert.equal(sourceOf("https://www.ziinga.rw.evil.example/property/home"), null);
+});
+
+test("adverts from different websites remain distinct even with the same slug", () => {
+  const hir = { id: "home", url: "https://www.houseinrwanda.com/property/rent/house/home" };
+  const ziinga = { id: "ziinga:home", url: "https://www.ziinga.rw/property/home" };
+  assert.deepEqual(mergeListings([hir, ziinga], [hir]), [hir, ziinga]);
+});
+
+test("Ziinga catalogue retains original links, prices, type, bedrooms and district", () => {
+  const catalogue = { items: [{ path: "/property/home", title: "4-bedroom apartment to rent in Kimironko", rent: true, type: "apartment", price: 2980000, location: "Kimironko, Gasabo" }, { path: "https://evil.example/property/home", title: "Other", rent: false }] };
+  const listings = parseZiinga(`<script type="application/json" id="property-catalogue">${JSON.stringify(catalogue)}</script>`);
+  assert.equal(listings.length, 1);
+  assert.equal(listings[0]?.url, "https://www.ziinga.rw/property/home");
+  assert.equal(listings[0]?.priceValue, 2980000);
+  assert.equal(listings[0]?.transaction, "rent");
+  assert.equal(listings[0]?.type, "apartment");
+  assert.equal(listings[0]?.bedrooms, 4);
+  assert.equal(listings[0]?.city, "Gasabo");
+});
+
+test("Home Rwanda cards retain the displayed currency, original link and bedroom count", () => {
+  const card = `<div class="item-listing-wrap"><a href="https://www.homerwanda.com/status/for-rent/">For Rent</a><h2 class="item-title"><a href="https://www.homerwanda.com/property/home/">2 Bedroom Apartment For Rent</a></h2><li class="item-price">FRw800,000</li><address class="item-address">Remera, Kigali</address><li class="h-beds"><span class="hz-figure">2</span></li></div>`;
+  const listings = parseHomeRwanda(card + card);
+  assert.equal(listings.length, 1);
+  assert.equal(listings[0]?.url, "https://www.homerwanda.com/property/home/");
+  assert.equal(listings[0]?.priceValue, 800000);
+  assert.equal(listings[0]?.currency, "RWF");
+  assert.equal(listings[0]?.bedrooms, 2);
+  assert.equal(listings[0]?.type, "apartment");
+  assert.equal(listings[0]?.transaction, "rent");
+});
+
+test("partner properties cannot be marked taken by a checker that only reads House in Rwanda", () => {
+  assert.equal(coveredBySavedChecker("https://www.ziinga.rw/property/home"), false);
+  assert.equal(coveredBySavedChecker("https://www.homerwanda.com/property/home/"), false);
+  assert.equal(coveredBySavedChecker("https://www.houseinrwanda.com/property/rent/house/home"), true);
+});

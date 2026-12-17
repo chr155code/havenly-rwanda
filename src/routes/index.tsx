@@ -28,13 +28,15 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Fill in your requirements and instantly see matching houses, apartments and land in Rwanda, linked straight to House in Rwanda.",
+          "Find matching houses, apartments and land in Rwanda from House in Rwanda, Ziinga and Home Rwanda, linked to their original adverts.",
       },
       { property: "og:title", content: "Havenly Rwanda — Find Houses to Rent or Buy" },
       {
         property: "og:description",
         content: "Set your budget, city and bedrooms and get matching Rwandan properties instantly.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,
@@ -134,6 +136,7 @@ function Index() {
           <p className="mx-auto mt-5 max-w-xl text-base text-foreground/85">
             Fill in your requirements below and we'll show you matching properties instantly.
           </p>
+          <p className="mt-3 text-sm text-foreground/75">House in Rwanda · Ziinga · Home Rwanda</p>
 
           <form onSubmit={submit} className="mt-9">
             <div className="mx-auto mb-6 inline-flex rounded-full border border-border/60 bg-card/50 p-1 backdrop-blur">
@@ -296,7 +299,7 @@ function Index() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               { icon: Search, title: "Easy to Search", text: "Powerful filters to find your perfect home fast." },
-              { icon: ShieldCheck, title: "Real Listings", text: "Every property links to its original advert on House in Rwanda." },
+              { icon: ShieldCheck, title: "Real Listings", text: "Compare House in Rwanda, Ziinga and Home Rwanda. Each card names its source and links to the original advert." },
               { icon: TrendingUp, title: "Best Prices", text: "Direct from owners and agents, no hidden fees." },
             ].map((f) => (
               <div key={f.title} className="rounded-2xl border border-border bg-card/60 p-8 text-center">
@@ -320,7 +323,7 @@ function Index() {
             Havenly Rwanda
           </p>
           <p className="mt-6 text-sm opacity-70">
-            © 2026 Havenly Rwanda. Listings sourced from houseinrwanda.com
+            © 2026 Havenly Rwanda. Listings sourced from House in Rwanda, Ziinga and Home Rwanda.
           </p>
         </div>
       </footer>

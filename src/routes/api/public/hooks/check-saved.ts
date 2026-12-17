@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { coveredBySavedChecker } from "@/lib/listing-sources";
 
 /**
  * Re-checks every saved property against the newest House in Rwanda adverts and
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/api/public/hooks/check-saved")({
 
         const { data: rows, error } = await supabaseAdmin
           .from("saved_properties")
-          .select("id, listing_id, last_price, status");
+          .select("id, listing_id, last_price, status, url");
         if (error) {
           return new Response(JSON.stringify({ error: error.message }), {
             status: 500,
@@ -50,6 +51,9 @@ export const Route = createFileRoute("/api/public/hooks/check-saved")({
         let changed = 0;
 
         for (const row of rows ?? []) {
+          // Partner adverts are not covered by this House in Rwanda checker.
+          // Never mark them as taken just because they are absent from that feed.
+          if (!coveredBySavedChecker(row.url)) continue;
           const match = byId.get(row.listing_id);
           const nextStatus = match ? "available" : "taken";
           const nextPrice = match?.priceValue ?? row.last_price;

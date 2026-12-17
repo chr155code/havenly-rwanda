@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { fetchSaved, unsaveListing, fetchPrefs, savePrefs, type SavedProperty } from "@/lib/saved";
 import logoImg from "@/assets/havenly-logo.png.asset.json";
+import { sourceOf } from "@/lib/listing-sources";
 
 export const Route = createFileRoute("/_authenticated/saved")({
   head: () => ({
@@ -114,6 +115,7 @@ function SavedPage() {
           We keep checking House in Rwanda for you. If the price of a saved house, apartment or plot of land
           changes — or the advert disappears because it was taken — you get an alert.
         </p>
+        <p className="mt-2 text-sm text-muted-foreground">Ziinga and Home Rwanda properties can also be saved. Check their original adverts for price and availability; automatic tracking currently covers House in Rwanda only.</p>
 
         <section className="mt-6 rounded-2xl border border-border bg-card p-5">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-card-foreground">
@@ -189,6 +191,7 @@ function SavedPage() {
                     <img src={s.image} alt={s.title} loading="lazy" className="h-40 w-full object-cover" />
                   ) : null}
                   <div className="space-y-2 p-5">
+                    <p className="text-xs font-semibold text-muted-foreground">Listed on {sourceOf(s.url)?.name ?? "Original website"}</p>
                     <h3 className="line-clamp-2 text-base font-semibold text-card-foreground">{s.title}</h3>
                     <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                       <MapPin className="h-4 w-4 shrink-0" />

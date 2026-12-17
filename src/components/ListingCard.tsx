@@ -2,10 +2,12 @@ import { BedDouble, Bath, MapPin, ArrowUpRight } from "lucide-react";
 import { formatPrice, type Listing } from "@/lib/listings";
 import { SaveButton } from "@/components/SaveButton";
 import { OwnerContact } from "@/components/OwnerContact";
+import { sourceOf } from "@/lib/listing-sources";
 
 export function ListingCard({ listing }: { listing: Listing }) {
+  const sourceName = sourceOf(listing.url)?.name ?? "Original website";
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]">
       <a href={listing.url} target="_blank" rel="noopener noreferrer" className="relative block aspect-[4/3] overflow-hidden bg-muted">
         {listing.image && (
           <img
@@ -25,6 +27,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
       </a>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
+        <p className="text-xs font-semibold text-muted-foreground">Listed on {sourceName}</p>
         <a href={listing.url} target="_blank" rel="noopener noreferrer">
           <h3 className="line-clamp-2 text-base font-semibold text-card-foreground">{listing.title}</h3>
         </a>
@@ -34,7 +37,11 @@ export function ListingCard({ listing }: { listing: Listing }) {
         </p>
         <p className="text-lg font-bold text-primary">{formatPrice(listing)}</p>
 
-        <OwnerContact url={listing.url} />
+        {sourceName === "House in Rwanda" ? <OwnerContact url={listing.url} /> : (
+          <a href={listing.url} target="_blank" rel="noopener noreferrer" className="mt-1 text-sm font-semibold text-primary">
+            Contact advertiser on {sourceName}
+          </a>
+        )}
 
         <div className="mt-auto flex items-center justify-between border-t border-border pt-3 text-sm text-muted-foreground">
           <div className="flex gap-4">
@@ -57,11 +64,11 @@ export function ListingCard({ listing }: { listing: Listing }) {
             rel="noopener noreferrer"
             className="flex items-center gap-1 font-medium text-primary"
           >
-            House in Rwanda
+            {sourceName}
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

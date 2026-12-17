@@ -27,7 +27,7 @@ export const Route = createFileRoute("/listings")({
   },
   errorComponent: ({ error }) => (
     <div role="alert" className="p-10 text-center text-sm text-muted-foreground">
-      {error.message}
+      {error instanceof Error ? error.message : "Could not load properties. Please try again."}
     </div>
   ),
   notFoundComponent: () => (
@@ -48,13 +48,15 @@ export const Route = createFileRoute("/listings")({
       {
         name: "description",
         content:
-          "Houses, apartments and land in Rwanda matching your requirements, each linking to its House in Rwanda advert.",
+          "Compare matching houses, apartments and land from House in Rwanda, Ziinga and Home Rwanda, with links to their original adverts.",
       },
       { property: "og:title", content: "Matching Properties in Rwanda — Havenly" },
       {
         property: "og:description",
         content: "Browse Rwandan rentals and properties for sale filtered by city, type, bedrooms and budget.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Listings,
@@ -100,19 +102,27 @@ function Listings() {
           {results.length} {results.length === 1 ? "property" : "properties"} match your requirements
         </h1>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-          <p>Tap any property to open its full advert on House in Rwanda.</p>
+          <p>Tap any property to open its full advert on the website shown on its card.</p>
           <button
             type="button"
             onClick={() => void refetch()}
             className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-foreground/80 hover:border-primary hover:text-primary"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin" : ""}`} />
-            {isFetching ? "Checking House in Rwanda…" : `${all.length} listings · auto-updated`}
+            {isFetching ? "Checking property websites…" : `${all.length} listings · refresh`}
           </button>
         </div>
 
 
 
+        <section aria-label="Property websites" className="mt-5 flex flex-wrap gap-3">
+          {data.sources.map((source) => (
+            <a key={source.name} href={source.url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-border bg-card px-4 py-2 text-sm text-card-foreground">
+              <span className="font-semibold">{source.name}</span>
+              <span className="ml-2 text-muted-foreground">{source.count} listings{!source.available ? " · temporarily unavailable" : ""}</span>
+            </a>
+          ))}
+        </section>
         <div className="mt-6 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-4">
           <select
             className={selectClass}
@@ -235,7 +245,7 @@ function Listings() {
       </div>
 
       <footer className="bg-surface-light py-10 text-center text-sm text-surface-light-foreground/70">
-        © 2026 Havenly Rwanda. Listings sourced from houseinrwanda.com
+        © 2026 Havenly Rwanda. Listings sourced from House in Rwanda, Ziinga and Home Rwanda.
       </footer>
 
     </main>
