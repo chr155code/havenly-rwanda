@@ -11,10 +11,14 @@ export const getListings = createServerFn({ method: "GET" }).handler(async () =>
   const stored = seed as Listing[];
   const { fetchLiveListings } = await import("./hir.server");
   const { fetchPartnerListings } = await import("./partner-listings.server");
-  const responses = await Promise.allSettled([
+  const existing = await Promise.allSettled([
     fetchLiveListings(), fetchPartnerListings("Ziinga"), fetchPartnerListings("Home Rwanda"),
     fetchPartnerListings("Terra"),
   ]);
+  const additions = await Promise.allSettled([
+    fetchPartnerListings("Nextline Homes"), fetchPartnerListings("Quick Homes Rwanda"),
+  ]);
+  const responses = [...existing, ...additions];
   const groups = responses.map((response) => response.status === "fulfilled" ? response.value : []);
   const live = groups.flat();
   const merged = mergeListings(live, stored);

@@ -110,12 +110,89 @@ export function parseTerra(html: string): Listing[] {
   return out;
 }
 
-export async function fetchPartnerListings(source: "Ziinga" | "Home Rwanda" | "Terra"): Promise<Listing[]> {
-  const url = source === "Ziinga" ? "https://www.ziinga.rw/houses-for-sale" : source === "Terra" ? "https://marketplace.terra.rw/" : "https://www.homerwanda.com/";
+export function parseQuickHomes(html: string): Listing[] {
+  const listings: Listing[] = [];
+  const seen = new Set<string>();
+  for (const match of html.matchAll(/<article\b[^>]*class=["'][^"']*\bqinv-card\b[^"']*["'][^>]*>([\s\S]*?)<\/article>/gi)) {
+    const block = match[1] ?? "";
+    const heading = block.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)?.[1] ?? "";
+    const href = heading.match(/href=["']([^"']+)["']/i)?.[1];
+    const url = href ? propertyUrl(href, "https://www.quick.rw") : null;
+    const title = text(heading);
+    const transaction = /qinv-status-sale/.test(block) ? "sale" : /qinv-status-rent/.test(block) ? "rent" : null;
+    if (!url || !title || !transaction || seen.has(url)) continue;
+    const field = (name: string) => text(block.match(new RegExp(`class=["']${name}["'][^>]*>([\\s\\S]*?)<\\/[^>]+>`, "i"))?.[1] ?? "");
+    const rawPrice = field("qinv-price");
+    const amount = rawPrice.match(/([\d,.]+)\s*(RWF|FRw|USD|\$)/i);
+    const value = amount?.[1] ? Number(amount[1].replace(/,/g, "")) : null;
+    const priceValue = value !== null && value > 0 && Number.isFinite(value) ? value : null;
+    const currency = amount ? /USD|\$/.test(amount[2] ?? "") ? "USD" : "RWF" : null;
+    const location = field("qinv-location").replace(/\s*·\s*/g, ", ");
+    const kind = field("qinv-card-type");
+    const beds = text(block).match(/(\d+)\s*beds?\b/i);
+    const baths = text(block).match(/(\d+)\s*baths?\b/i);
+    seen.add(url);
+    listings.push({ id: `quick:${new URL(url).pathname.split("/").filter(Boolean).pop()}`, url, title, transaction,
+      type: /land|plot/i.test(kind) ? "land" : /apartment|development/i.test(kind) ? "apartment" : "house",
+      price: priceValue === null ? null : `${priceValue} ${currency}`, priceValue, currency, location: location || null,
+      bedrooms: beds ? Number(beds[1]) : null, bathrooms: baths ? Number(baths[1]) : null,
+      image: block.match(/<img\b[^>]*\bsrc=["'](https:\/\/[^"']+)["']/i)?.[1] ?? null, ...locationParts(location) });
+  }
+  return listings;
+}
+
+export function parseNextline(data: unknown): Listing[] {
+  if (!data || typeof data !== "object" || !("items" in data) || !Array.isArray(data.items)) return [];
+  return data.items.flatMap((item: unknown) => {
+    if (!item || typeof item !== "object") return [];
+    const row = item as Record<string, unknown>;
+    const id = row["id"];
+    const transaction = row["listing_type"];
+    if (typeof id !== "number" || !Number.isSafeInteger(id) || id <= 0 || typeof row["title"] !== "string" ||
+      (transaction !== "rent" && transaction !== "sale") || row["status"] !== "active" ||
+      row["deleted_at"] || (row["availability_status"] && row["availability_status"] !== "available")) return [];
+    const title = text(row["title"]);
+    if (!title) return [];
+    const priceValue = typeof row["price"] === "number" && Number.isFinite(row["price"]) && row["price"] > 0 ? row["price"] : null;
+    const currency = row["currency"] === "USD" || row["currency"] === "RWF" ? row["currency"] : null;
+    const location = typeof row["street_address"] === "string" ? text(row["street_address"]) : "";
+    const image = row["primary_image"];
+    const imageUrl = image && typeof image === "object" && "url" in image && typeof image.url === "string" && image.url.startsWith("https://") ? image.url : null;
+    const count = (key: string) => typeof row[key] === "number" && Number.isSafeInteger(row[key]) && row[key] > 0 ? row[key] : null;
+    return [{ id: `nextline:${id}`, url: `https://www.nextlinehomes.com/properties/${id}`, title, transaction,
+      type: typeof row["property_type"] === "string" ? row["property_type"].toLowerCase() : "house",
+      price: priceValue === null ? null : `${priceValue} ${currency ?? ""}`, priceValue, currency, location: location || null,
+      bedrooms: count("bedrooms"), bathrooms: count("bathrooms"), image: imageUrl, ...locationParts(location) }];
+  });
+}
+
+async function fetchNextline(): Promise<Listing[]> {
+  const signal = AbortSignal.timeout(15000);
+  const listings: Listing[] = [];
+  let page = 1;
+  let lastPage = 1;
+  do {
+    const response = await fetch(`https://api.nextlinehomes.com/api/properties?page=${page}`, { signal });
+    if (!response.ok) throw new Error(`Nextline Homes returned ${response.status}`);
+    const data: unknown = await response.json();
+    listings.push(...parseNextline(data));
+    if (data && typeof data === "object" && "lastPage" in data && typeof data.lastPage === "number") lastPage = data.lastPage;
+    page++;
+  } while (page <= lastPage && page <= 20);
+  return listings.filter((listing, index) => listings.findIndex((other) => other.url === listing.url) === index);
+}
+
+export async function fetchPartnerListings(source: "Ziinga" | "Home Rwanda" | "Terra" | "Nextline Homes" | "Quick Homes Rwanda"): Promise<Listing[]> {
+  if (source === "Nextline Homes") {
+    const listings = await fetchNextline();
+    if (!listings.length) throw new Error("Nextline Homes returned no readable listings");
+    return listings;
+  }
+  const url = source === "Ziinga" ? "https://www.ziinga.rw/houses-for-sale" : source === "Terra" ? "https://marketplace.terra.rw/" : source === "Quick Homes Rwanda" ? "https://www.quick.rw/all-properties/" : "https://www.homerwanda.com/";
   const response = await fetch(url, { signal: AbortSignal.timeout(10000), headers: { "User-Agent": "Mozilla/5.0 (compatible; HavenlyRwanda/1.0)" } });
   if (!response.ok) throw new Error(`${source} returned ${response.status}`);
   const html = await response.text();
-  const listings = source === "Ziinga" ? parseZiinga(html) : source === "Terra" ? parseTerra(html) : parseHomeRwanda(html);
+  const listings = source === "Ziinga" ? parseZiinga(html) : source === "Terra" ? parseTerra(html) : source === "Quick Homes Rwanda" ? parseQuickHomes(html) : parseHomeRwanda(html);
   if (!listings.length) throw new Error(`${source} returned no readable listings`);
   return listings;
 }

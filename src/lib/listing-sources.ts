@@ -3,6 +3,8 @@ export const listingSources = [
   { name: "Ziinga", host: "www.ziinga.rw", url: "https://www.ziinga.rw/" },
   { name: "Home Rwanda", host: "www.homerwanda.com", url: "https://www.homerwanda.com/" },
   { name: "Terra", host: "marketplace.terra.rw", url: "https://www.terra.rw/" },
+  { name: "Nextline Homes", host: "www.nextlinehomes.com", url: "https://www.nextlinehomes.com/" },
+  { name: "Quick Homes Rwanda", host: "www.quick.rw", url: "https://www.quick.rw/" },
 ] as const;
 
 export function sourceOf(url: string) {
