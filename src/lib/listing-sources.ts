@@ -2,11 +2,13 @@ export const listingSources = [
   { name: "House in Rwanda", host: "www.houseinrwanda.com", url: "https://www.houseinrwanda.com/" },
   { name: "Ziinga", host: "www.ziinga.rw", url: "https://www.ziinga.rw/" },
   { name: "Home Rwanda", host: "www.homerwanda.com", url: "https://www.homerwanda.com/" },
+  { name: "Terra", host: "marketplace.terra.rw", url: "https://www.terra.rw/" },
 ] as const;
 
 export function sourceOf(url: string) {
   try {
     const host = new URL(url).hostname.replace(/^www\./, "");
+    if (host === "terra.rw") return listingSources.find((source) => source.name === "Terra") ?? null;
     return listingSources.find((source) => source.host.replace(/^www\./, "") === host) ?? null;
   } catch {
     return null;

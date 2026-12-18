@@ -1,12 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { coveredBySavedChecker, mergeListings, sourceOf } from "./listing-sources";
-import { parseHomeRwanda, parseZiinga } from "./partner-listings.server";
+import { parseHomeRwanda, parseZiinga, parseTerra } from "./partner-listings.server";
 
 test("each requested website is identified from its own advert URL", () => {
   assert.equal(sourceOf("https://www.houseinrwanda.com/property/rent/house/home")?.name, "House in Rwanda");
   assert.equal(sourceOf("https://www.ziinga.rw/property/home")?.name, "Ziinga");
   assert.equal(sourceOf("https://www.homerwanda.com/property/home/")?.name, "Home Rwanda");
+  assert.equal(sourceOf("https://marketplace.terra.rw/buy/homes/52")?.name, "Terra");
+  assert.equal(sourceOf("https://www.terra.rw/")?.name, "Terra");
+  assert.equal(sourceOf("https://marketplace.terra.rw.evil.example/buy/homes/52"), null);
   assert.equal(sourceOf("https://www.ziinga.rw.evil.example/property/home"), null);
 });
 
@@ -43,5 +46,24 @@ test("Home Rwanda cards retain the displayed currency, original link and bedroom
 test("partner properties cannot be marked taken by a checker that only reads House in Rwanda", () => {
   assert.equal(coveredBySavedChecker("https://www.ziinga.rw/property/home"), false);
   assert.equal(coveredBySavedChecker("https://www.homerwanda.com/property/home/"), false);
+  assert.equal(coveredBySavedChecker("https://marketplace.terra.rw/buy/homes/52"), false);
   assert.equal(coveredBySavedChecker("https://www.houseinrwanda.com/property/rent/house/home"), true);
+});
+
+test("Terra retains original links, prices, bedrooms and districts without duplicate or outside adverts", () => {
+  const card = `<article class="tu-card" data-kind="house" data-condition="for_sale" data-price="165000000" data-beds="4"><a href="https://marketplace.terra.rw/buy/homes/52" class="tu-card-body"><div class="tu-card-price">165,000,000<small>RWF</small></div><h3 class="tu-card-title">MORDERN HOUSE FOR SALE IN KANOMBE</h3><div class="tu-card-loc">Kanombe, Kicukiro</div><div class="tu-card-meta"><span>4 bd</span><span>3 ba</span></div></a></article>`;
+  const listings = parseTerra(card + card + card.replaceAll("https://marketplace.terra.rw", "https://evil.example"));
+  assert.equal(listings.length, 1);
+  assert.equal(listings[0]?.url, "https://marketplace.terra.rw/buy/homes/52");
+  assert.equal(listings[0]?.id, "terra:buy:homes:52");
+  assert.equal(listings[0]?.priceValue, 165000000);
+  assert.equal(listings[0]?.currency, "RWF");
+  assert.equal(listings[0]?.city, "Kicukiro");
+  assert.equal(listings[0]?.bedrooms, 4);
+  assert.equal(listings[0]?.bathrooms, 3);
+  assert.equal(listings[0]?.type, "house");
+  assert.equal(listings[0]?.transaction, "sale");
+  const rental = parseTerra(card.replace('data-condition="for_sale"', 'data-condition="for_rent"').replace('data-kind="house"','data-kind="land"'));
+  assert.equal(rental[0]?.transaction, "rent");
+  assert.equal(rental[0]?.type, "land");
 });

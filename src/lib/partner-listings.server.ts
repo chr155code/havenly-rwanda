@@ -75,12 +75,47 @@ export function parseHomeRwanda(html: string): Listing[] {
   return listings;
 }
 
-export async function fetchPartnerListings(source: "Ziinga" | "Home Rwanda"): Promise<Listing[]> {
-  const url = source === "Ziinga" ? "https://www.ziinga.rw/houses-for-sale" : "https://www.homerwanda.com/";
+export function parseTerra(html: string): Listing[] {
+  const out: Listing[] = [];
+  const seen = new Set<string>();
+  for (const match of html.matchAll(/<article\b([^>]*class=["'][^"']*\btu-card\b[^"']*["'][^>]*)>([\s\S]*?)<\/article>/gi)) {
+    const attrs = match[1] ?? "";
+    const block = match[2] ?? "";
+    const attr = (name: string) => attrs.match(new RegExp(`${name}=["']([^"']*)["']`, "i"))?.[1] ?? "";
+    const href = block.match(/href=["']([^"']+)["'][^>]*class=["']tu-card-body["']/i)?.[1];
+    if (!href) continue;
+    let url: URL;
+    try { url = new URL(href, "https://marketplace.terra.rw"); } catch { continue; }
+    if (url.origin !== "https://marketplace.terra.rw" || !/^\/(?:buy|property\/rent)\/(?:homes|lands)\/\d+$/.test(url.pathname) || url.search || url.hash || seen.has(url.href)) continue;
+    const title = text(block.match(/<h3\b[^>]*class=["']tu-card-title["'][^>]*>([\s\S]*?)<\/h3>/i)?.[1] ?? "");
+    if (!title) continue;
+    const condition = attr("data-condition");
+    if (condition !== "for_sale" && condition !== "for_rent") continue;
+    const price = Number(attr("data-price"));
+    const priceValue = Number.isFinite(price) && price > 0 ? price : null;
+    const rawPrice = text(block.match(/class=["']tu-card-price["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? "");
+    const currency = /\bUSD\b|\$/i.test(rawPrice) ? "USD" : /\bRWF\b/i.test(rawPrice) ? "RWF" : null;
+    const location = text(block.match(/class=["']tu-card-loc["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? "");
+    const meta = text(block.match(/class=["']tu-card-meta["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? "");
+    const baths = meta.match(/(\d+)\s*ba\b/i);
+    const beds = Number(attr("data-beds"));
+    const image = block.match(/<img\b[^>]*src=["'](https:\/\/[^"']+)["']/i)?.[1] ?? null;
+    const kind = attr("data-kind");
+    seen.add(url.href);
+    out.push({ id: `terra:${url.pathname.split("/").filter(Boolean).join(":")}`, url: url.href, title,
+      transaction: condition === "for_rent" ? "rent" : "sale", type: kind === "land" ? "land" : /apartment/i.test(title) ? "apartment" : "house",
+      price: priceValue === null ? null : `${priceValue} ${currency ?? ""}`, priceValue, currency, location: location || null,
+      bedrooms: beds > 0 && Number.isFinite(beds) ? beds : null, bathrooms: baths ? Number(baths[1]) : null, image, ...locationParts(location) });
+  }
+  return out;
+}
+
+export async function fetchPartnerListings(source: "Ziinga" | "Home Rwanda" | "Terra"): Promise<Listing[]> {
+  const url = source === "Ziinga" ? "https://www.ziinga.rw/houses-for-sale" : source === "Terra" ? "https://marketplace.terra.rw/" : "https://www.homerwanda.com/";
   const response = await fetch(url, { signal: AbortSignal.timeout(10000), headers: { "User-Agent": "Mozilla/5.0 (compatible; HavenlyRwanda/1.0)" } });
   if (!response.ok) throw new Error(`${source} returned ${response.status}`);
   const html = await response.text();
-  const listings = source === "Ziinga" ? parseZiinga(html) : parseHomeRwanda(html);
+  const listings = source === "Ziinga" ? parseZiinga(html) : source === "Terra" ? parseTerra(html) : parseHomeRwanda(html);
   if (!listings.length) throw new Error(`${source} returned no readable listings`);
   return listings;
 }

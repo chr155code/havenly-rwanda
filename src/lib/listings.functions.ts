@@ -4,7 +4,7 @@ import type { Listing } from "./listings";
 import { listingSources, mergeListings, sourceOf } from "./listing-sources";
 
 /**
- * Combines current adverts from the three property websites.
+ * Combines current adverts from the property websites.
  * The existing House in Rwanda dataset remains its fallback when that source fails.
  */
 export const getListings = createServerFn({ method: "GET" }).handler(async () => {
@@ -13,6 +13,7 @@ export const getListings = createServerFn({ method: "GET" }).handler(async () =>
   const { fetchPartnerListings } = await import("./partner-listings.server");
   const responses = await Promise.allSettled([
     fetchLiveListings(), fetchPartnerListings("Ziinga"), fetchPartnerListings("Home Rwanda"),
+    fetchPartnerListings("Terra"),
   ]);
   const groups = responses.map((response) => response.status === "fulfilled" ? response.value : []);
   const live = groups.flat();
