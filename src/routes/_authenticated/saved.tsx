@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { fetchSaved, unsaveListing, fetchPrefs, savePrefs, type SavedProperty } from "@/lib/saved";
-import logoImg from "@/assets/havenly-logo.png.asset.json";
+import logoImg from "@/assets/havenly-logo.png";
 import { sourceOf } from "@/lib/listing-sources";
 
 export const Route = createFileRoute("/_authenticated/saved")({
@@ -95,7 +95,7 @@ function SavedPage() {
             Search
           </Link>
           <span className="flex items-center gap-2 text-lg font-bold tracking-tight text-foreground">
-            <img src={logoImg.url} alt="Havenly Rwanda logo" width={32} height={32} className="h-8 w-8" />
+            <img src={logoImg} alt="Havenly Rwanda logo" width={32} height={32} className="h-8 w-8" />
             Havenly <span className="text-primary">Rwanda</span>
           </span>
           <button
