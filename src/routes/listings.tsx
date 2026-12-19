@@ -11,7 +11,7 @@ import {
 } from "@/lib/listings";
 import { provinces, districtsInProvince } from "@/lib/provinces";
 import { getListings } from "@/lib/listings.functions";
-import logoImg from "@/assets/havenly-logo.png.asset.json";
+import logoImg from "@/assets/havenly_logo.png";
 import { AuthNav } from "@/components/AuthNav";
 
 const listingsQuery = queryOptions({
@@ -90,7 +90,7 @@ function Listings() {
             New search
           </Link>
           <span className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground">
-            <img src={logoImg.url} alt="Havenly Rwanda logo" width={36} height={36} className="h-9 w-9" />
+            <img src={logoImg} alt="Havenly Rwanda logo" width={48} height={48} className="h-12 w-12" />
             Havenly <span className="text-primary">Rwanda</span>
           </span>
           <AuthNav />
