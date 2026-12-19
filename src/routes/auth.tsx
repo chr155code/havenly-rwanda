@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/useAuth";
-import logoImg from "@/assets/havenly-logo.png.asset.json";
+import logoImg from "@/assets/havenly_logo.png";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -89,7 +89,7 @@ function AuthPage() {
       <header className="bg-header">
         <div className="mx-auto flex max-w-6xl items-center px-5 py-4">
           <Link to="/" className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground">
-            <img src={logoImg.url} alt="Havenly Rwanda logo" width={36} height={36} className="h-9 w-9" />
+            <img src={logoImg} alt="Havenly Rwanda logo" width={48} height={48} className="h-12 w-12" />
             Havenly <span className="text-primary">Rwanda</span>
           </Link>
         </div>
