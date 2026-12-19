@@ -48,7 +48,7 @@ export const Route = createFileRoute("/listings")({
       {
         name: "description",
         content:
-          "Compare matching houses, apartments and land from House in Rwanda, Ziinga, Home Rwanda and Terra, with links to their original adverts.",
+          "Compare matching houses, apartments and land from House in Rwanda, Ziinga, Home Rwanda, Terra, Nextline Homes and Quick Homes Rwanda, with links to their original adverts.",
       },
       { property: "og:title", content: "Matching Properties in Rwanda — Havenly" },
       {
@@ -245,7 +245,7 @@ function Listings() {
       </div>
 
       <footer className="bg-surface-light py-10 text-center text-sm text-surface-light-foreground/70">
-        © 2026 Havenly Rwanda. Listings sourced from House in Rwanda, Ziinga, Home Rwanda and Terra.
+        © 2026 Havenly Rwanda. Listings sourced from House in Rwanda, Ziinga, Home Rwanda, Terra, Nextline Homes and Quick Homes Rwanda.
       </footer>
 
     </main>

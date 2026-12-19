@@ -115,7 +115,7 @@ function SavedPage() {
           We keep checking House in Rwanda for you. If the price of a saved house, apartment or plot of land
           changes — or the advert disappears because it was taken — you get an alert.
         </p>
-        <p className="mt-2 text-sm text-muted-foreground">Ziinga, Home Rwanda and Terra properties can also be saved. Check their original adverts for price and availability; automatic tracking currently covers House in Rwanda only.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Ziinga, Home Rwanda, Terra, Nextline Homes and Quick Homes Rwanda properties can also be saved. Check their original adverts for price and availability; automatic tracking currently covers House in Rwanda only.</p>
 
         <section className="mt-6 rounded-2xl border border-border bg-card p-5">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-card-foreground">

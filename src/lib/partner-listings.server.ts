@@ -189,7 +189,7 @@ export async function fetchPartnerListings(source: "Ziinga" | "Home Rwanda" | "T
     return listings;
   }
   const url = source === "Ziinga" ? "https://www.ziinga.rw/houses-for-sale" : source === "Terra" ? "https://marketplace.terra.rw/" : source === "Quick Homes Rwanda" ? "https://www.quick.rw/all-properties/" : "https://www.homerwanda.com/";
-  const response = await fetch(url, { signal: AbortSignal.timeout(10000), headers: { "User-Agent": "Mozilla/5.0 (compatible; HavenlyRwanda/1.0)" } });
+  const response = await fetch(url, { signal: AbortSignal.timeout(source === "Quick Homes Rwanda" ? 20000 : 10000), headers: { "User-Agent": "Mozilla/5.0 (compatible; HavenlyRwanda/1.0)" } });
   if (!response.ok) throw new Error(`${source} returned ${response.status}`);
   const html = await response.text();
   const listings = source === "Ziinga" ? parseZiinga(html) : source === "Terra" ? parseTerra(html) : source === "Quick Homes Rwanda" ? parseQuickHomes(html) : parseHomeRwanda(html);

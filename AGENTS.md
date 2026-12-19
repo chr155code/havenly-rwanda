@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Serialize the per-request QueryClient through the router's dehydrate/hydrate hooks so live property results use the same snapshot on the server and client.
