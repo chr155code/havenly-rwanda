@@ -95,7 +95,7 @@ function SavedPage() {
             Search
           </Link>
           <span className="flex items-center gap-2 text-lg font-bold tracking-tight text-foreground">
-            <img src={logoImg} alt="Havenly Rwanda logo" width={32} height={32} className="h-8 w-8" />
+            <img src={logoImg} alt="Havenly Rwanda logo" width={48} height={48} className="h-12 w-12" />
             Havenly <span className="text-primary">Rwanda</span>
           </span>
           <button
