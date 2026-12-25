@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { fetchSaved, unsaveListing, fetchPrefs, savePrefs, type SavedProperty } from "@/lib/saved";
-import logoImg from "@/assets/havenly-logo.png";
+import logoImg from "@/assets/havenly_logo.png";
 import { sourceOf } from "@/lib/listing-sources";
 
 export const Route = createFileRoute("/_authenticated/saved")({
