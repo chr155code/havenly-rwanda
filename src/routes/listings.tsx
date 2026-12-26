@@ -1,6 +1,6 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, RefreshCw } from "lucide-react";
+import { ArrowLeft, RefreshCw, Home, Search } from "lucide-react";
 import { ListingCard } from "@/components/ListingCard";
 import {
   filterListings,
@@ -69,12 +69,32 @@ export const Route = createFileRoute("/listings")({
 const selectClass =
   "rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-card-foreground outline-none focus:border-primary";
 
+// A magnifying glass searching along a street of houses
 function LoadingListings() {
   return (
-    <main role="status" className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-5 text-center">
-      <span className="h-12 w-12 animate-spin rounded-full border-4 border-border border-t-primary" />
-      <p className="font-display text-2xl font-bold text-foreground">Finding your properties…</p>
-      <p className="text-sm text-muted-foreground">We are checking the property websites. This can take a few seconds.</p>
+    <main role="status" className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-5 text-center">
+      <style>{`
+        @keyframes house-search { 0%,100% { transform: translateX(0) } 50% { transform: translateX(13rem) } }
+        @keyframes house-hop { 0%,30%,100% { transform: translateY(0) } 15% { transform: translateY(-10px) } }
+        @media (prefers-reduced-motion: reduce) { .house-anim { animation: none !important } }
+      `}</style>
+      <div className="relative w-72 pt-6">
+        <div className="flex items-end justify-between border-b-4 border-border px-2">
+          {[0, 1, 2, 3].map((i) => (
+            <Home
+              key={i}
+              className="house-anim h-14 w-14 text-primary"
+              style={{ animation: `house-hop 2.4s ease-in-out ${i * 0.4}s infinite` }}
+            />
+          ))}
+        </div>
+        <Search
+          className="house-anim absolute left-1 top-4 h-16 w-16 text-foreground drop-shadow-lg"
+          style={{ animation: "house-search 3.2s ease-in-out infinite" }}
+        />
+      </div>
+      <p className="font-display text-2xl font-bold text-foreground">Looking for your home…</p>
+      <p className="text-sm text-muted-foreground">Checking property websites across Rwanda.</p>
     </main>
   );
 }
