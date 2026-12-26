@@ -139,6 +139,23 @@ function Index() {
             Fill in your requirements below and we'll show you matching properties instantly.
           </p>
           <p className="mt-3 text-sm text-foreground/75">House in Rwanda · Ziinga · Home Rwanda · Terra · Nextline Homes · Quick Homes Rwanda</p>
+          <p className="mt-1 text-sm text-foreground/75">
+            Also search on:{" "}
+            {[
+              ["Plut Properties", "https://plutproperties.com/"],
+              ["Kigali Property", "https://www.kigaliproperty.com/"],
+              ["Kigali Rent", "https://kigalirent.com/"],
+              ["KigaliList", "https://kigalilist.com/"],
+              ["Kigali Inspectify", "https://kigaliinspectify.com/"],
+            ].map(([name, url], i) => (
+              <span key={name}>
+                {i > 0 && " · "}
+                <a href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary">
+                  {name}
+                </a>
+              </span>
+            ))}
+          </p>
 
           <form onSubmit={submit} className="mt-9">
             <div className="mx-auto mb-6 inline-flex rounded-full border border-border/60 bg-card/50 p-1 backdrop-blur">
