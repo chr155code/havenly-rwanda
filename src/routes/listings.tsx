@@ -25,6 +25,10 @@ export const Route = createFileRoute("/listings")({
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData(listingsQuery);
   },
+  // Show this as soon as a search starts, and long enough to be read
+  pendingMs: 0,
+  pendingMinMs: 500,
+  pendingComponent: LoadingListings,
   errorComponent: ({ error }) => (
     <div role="alert" className="p-10 text-center text-sm text-muted-foreground">
       {error instanceof Error ? error.message : "Could not load properties. Please try again."}
@@ -64,6 +68,16 @@ export const Route = createFileRoute("/listings")({
 
 const selectClass =
   "rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-card-foreground outline-none focus:border-primary";
+
+function LoadingListings() {
+  return (
+    <main role="status" className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-5 text-center">
+      <span className="h-12 w-12 animate-spin rounded-full border-4 border-border border-t-primary" />
+      <p className="font-display text-2xl font-bold text-foreground">Finding your properties…</p>
+      <p className="text-sm text-muted-foreground">We are checking the property websites. This can take a few seconds.</p>
+    </main>
+  );
+}
 
 function Listings() {
   const search = Route.useSearch();
