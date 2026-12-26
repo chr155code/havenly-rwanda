@@ -73,7 +73,10 @@ function Listings() {
   const province = search["province"];
   const districts = province ? districtsInProvince(all, province) : [];
   const propertyTypes = Array.from(new Set(all.map((l) => l.type))).sort();
-  const results = filterListings(search, all);
+  const priced = filterListings(search, all).filter((l) => l.priceValue);
+  // A budget can't be applied to a property with no price, so these ignore it
+  const onRequest = filterListings({ ...search, min: undefined, max: undefined }, all).filter((l) => !l.priceValue);
+  const total = priced.length + onRequest.length;
   const isLand = /land|plot/i.test(search["type"] ?? "");
   const budgets = isLand || search["deal"] === "sale" ? saleBudgets : rentBudgets;
 
@@ -100,7 +103,7 @@ function Listings() {
 
       <div className="mx-auto max-w-6xl px-5 py-10">
         <h1 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
-          {results.length} {results.length === 1 ? "property" : "properties"} match your requirements
+          {total} {total === 1 ? "property" : "properties"} match your requirements
         </h1>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <p>Tap any property to open its full advert on the website shown on its card.</p>
@@ -230,7 +233,13 @@ function Listings() {
           </div>
         )}
 
-        {results.length === 0 ? (
+        {onRequest.length > 0 && (
+          <a href="#price-on-request" className="mt-5 inline-block text-sm font-semibold text-primary">
+            See {onRequest.length} with price on request ↓
+          </a>
+        )}
+
+        {total === 0 ? (
           <div className="mt-16 text-center">
             <p className="text-lg font-semibold text-foreground">There is no match to your search</p>
             <p className="mt-2 text-sm text-muted-foreground">Try widening your budget, city or bedrooms.</p>
@@ -244,11 +253,28 @@ function Listings() {
             </a>
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((l) => (
-              <ListingCard key={l.id} listing={l} />
-            ))}
-          </div>
+          <>
+            {priced.length > 0 && (
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {priced.map((l) => (
+                  <ListingCard key={l.id} listing={l} />
+                ))}
+              </div>
+            )}
+            {onRequest.length > 0 && (
+              <section id="price-on-request" className="mt-14 border-t border-border pt-8">
+                <h2 className="font-display text-2xl font-bold text-foreground">Price on request ({onRequest.length})</h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  These adverts show no price, so your budget filter does not apply to them. Ask the advertiser.
+                </p>
+                <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {onRequest.map((l) => (
+                    <ListingCard key={l.id} listing={l} />
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
         )}
       </div>
 
