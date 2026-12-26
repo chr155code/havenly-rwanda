@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Heart, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import heroImg from "@/assets/hero-rwanda.jpg";
 import logoImg from "@/assets/havenly_logo.png";
 
 export const Route = createFileRoute("/auth")({
@@ -36,6 +37,7 @@ function AuthPage() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sentConfirmation, setSentConfirmation] = useState(false);
 
@@ -84,18 +86,23 @@ function AuthPage() {
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-md flex-1 px-5 py-14">
-        <div className="rounded-3xl border border-border bg-card p-7">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15">
-            <Heart className="h-5 w-5 text-primary" />
-          </span>
-          <h1 className="mt-5 font-display text-2xl font-bold text-card-foreground">
-            {mode === "signin" ? "Welcome back" : "Create your free account"}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Save properties you can't afford right now and we'll alert you if the price changes or the
-            property gets taken.
-          </p>
+      <div className="mx-auto flex w-full max-w-5xl flex-1 items-center px-5 py-10">
+        <div className="grid w-full overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-hover)] md:grid-cols-2">
+          <div className="relative min-h-44">
+            <img src={heroImg} alt="Green hills of Rwanda" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-header via-header/40 to-transparent" />
+            <p className="absolute bottom-6 left-6 right-6 font-display text-3xl font-bold leading-tight text-foreground md:bottom-10 md:left-10 md:text-4xl">
+              Your next home in Rwanda starts here.
+            </p>
+          </div>
+
+          <div className="p-7 md:p-10">
+            <h1 className="font-display text-3xl font-bold text-card-foreground">
+              {mode === "signin" ? "Welcome back" : "Create your free account"}
+            </h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Save the homes you like and come back to them any time.
+            </p>
 
           {sentConfirmation ? (
             <p className="mt-6 rounded-xl border border-primary/40 bg-primary/10 p-4 text-sm text-foreground">
@@ -103,9 +110,12 @@ function AuthPage() {
             </p>
           ) : null}
 
-          <form onSubmit={submit} className="mt-6 space-y-3">
+          <form onSubmit={submit} className="mt-7 space-y-4">
+            <label className="relative block">
+              <span className="sr-only">Email</span>
+              <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
-              className={inputClass}
+              className={`${inputClass} !pl-11`}
               type="email"
               autoComplete="email"
               placeholder="you@example.com"
@@ -113,19 +123,32 @@ function AuthPage() {
               maxLength={255}
               onChange={(e) => setEmail(e.target.value)}
             />
+            </label>
+            <div className="relative">
+              <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
-              className={inputClass}
-              type="password"
+              className={`${inputClass} !px-11`}
+              aria-label="Password"
+              type={showPassword ? "text" : "password"}
               autoComplete={mode === "signin" ? "current-password" : "new-password"}
               placeholder="Password"
               value={password}
               maxLength={100}
               onChange={(e) => setPassword(e.target.value)}
             />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
             <button
               type="submit"
               disabled={busy}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-60"
             >
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               {mode === "signin" ? "Sign in" : "Create account"}
@@ -142,6 +165,7 @@ function AuthPage() {
               {mode === "signin" ? "Create an account" : "Sign in"}
             </button>
           </p>
+          </div>
         </div>
       </div>
     </main>
