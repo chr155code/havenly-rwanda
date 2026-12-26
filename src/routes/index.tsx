@@ -147,6 +147,8 @@ function Index() {
               ["Kigali Rent", "https://kigalirent.com/"],
               ["KigaliList", "https://kigalilist.com/"],
               ["Kigali Inspectify", "https://kigaliinspectify.com/"],
+              ["Office Hub", "https://www.office-hub.com/rw"],
+              ["Instant Offices", "https://www.instantoffices.com/de/rw/buro-mieten/kigali"],
             ].map(([name, url], i) => (
               <span key={name}>
                 {i > 0 && " · "}
@@ -156,6 +158,19 @@ function Index() {
               </span>
             ))}
           </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-sm">
+            <Link to="/listings" search={{ type: "office" }} className="rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground hover:brightness-110">
+              Offices for business
+            </Link>
+            {[
+              ["Office Hub", "https://www.office-hub.com/rw"],
+              ["Instant Offices", "https://www.instantoffices.com/de/rw/buro-mieten/kigali"],
+            ].map(([name, url]) => (
+              <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border px-4 py-2 text-foreground/85 hover:border-primary hover:text-primary">
+                {name}
+              </a>
+            ))}
+          </div>
 
           <form onSubmit={submit} className="mt-9">
             <div className="mx-auto mb-6 inline-flex rounded-full border border-border/60 bg-card/50 p-1 backdrop-blur">
