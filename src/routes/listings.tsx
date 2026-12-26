@@ -4,6 +4,7 @@ import { ArrowLeft, RefreshCw } from "lucide-react";
 import { ListingCard } from "@/components/ListingCard";
 import {
   filterListings,
+  purchaseOnlyLand,
   rentBudgets,
   saleBudgets,
   type Filters,
@@ -66,7 +67,7 @@ const selectClass =
   "rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-card-foreground outline-none focus:border-primary";
 
 function Listings() {
-  const search = Route.useSearch();
+  const search = purchaseOnlyLand(Route.useSearch());
   const navigate = Route.useNavigate();
   const { data, isFetching, refetch } = useSuspenseQuery(listingsQuery);
   const all = data.listings as Listing[];
@@ -77,7 +78,7 @@ function Listings() {
   const budgets = search["deal"] === "sale" ? saleBudgets : rentBudgets;
 
   const update = (patch: Partial<Filters>) =>
-    navigate({ search: (prev) => ({ ...prev, ...patch }) });
+    navigate({ search: (prev) => purchaseOnlyLand({ ...prev, ...patch }) });
 
   const budgetIndex = budgets.findIndex((b) => b.min === search["min"] && b.max === search["max"]);
 
@@ -129,8 +130,8 @@ function Listings() {
             value={search["deal"] ?? ""}
             onChange={(e) => update({ deal: e.target.value || undefined, min: undefined, max: undefined })}
           >
-            <option value="">Rent & Buy</option>
-            <option value="rent">Rent</option>
+            {search["type"] !== "land" && <option value="">Rent & Buy</option>}
+            {search["type"] !== "land" && <option value="rent">Rent</option>}
             <option value="sale">Buy</option>
           </select>
 
@@ -150,7 +151,7 @@ function Listings() {
           <select
             className={`${selectClass} capitalize`}
             value={search["type"] ?? ""}
-            onChange={(e) => update({ type: e.target.value || undefined })}
+            onChange={(e) => update({ type: e.target.value || undefined, ...(e.target.value === "land" ? { deal: "sale", min: undefined, max: undefined } : {}) })}
           >
             <option value="">Any type</option>
             {propertyTypes.map((t) => (

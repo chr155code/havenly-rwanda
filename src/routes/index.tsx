@@ -140,7 +140,7 @@ function Index() {
 
           <form onSubmit={submit} className="mt-9">
             <div className="mx-auto mb-6 inline-flex rounded-full border border-border/60 bg-card/50 p-1 backdrop-blur">
-              {(["rent", "sale"] as const).map((d) => (
+              {(["rent", "sale"] as const).filter((d) => type !== "land" || d === "sale").map((d) => (
                 <button
                   key={d}
                   type="button"
@@ -177,7 +177,13 @@ function Index() {
                   <span className={labelClass}>
                     <HomeIcon className="h-3.5 w-3.5" /> Type
                   </span>
-                  <select className={`${selectClass} capitalize`} value={type} onChange={(e) => setType(e.target.value)}>
+                  <select className={`${selectClass} capitalize`} value={type} onChange={(e) => {
+                    setType(e.target.value);
+                    if (e.target.value === "land") {
+                      setDeal("sale");
+                      setBudget("0");
+                    }
+                  }}>
                     <option value="">Any type</option>
                     {propertyTypes.map((t) => (
                       <option key={t} value={t}>

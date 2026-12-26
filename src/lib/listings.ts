@@ -35,8 +35,15 @@ export type Filters = {
 
 const isRent = (l: Listing) => l.transaction.includes("rent");
 
+export function purchaseOnlyLand(f: Filters): Filters {
+  if (f.type !== "land") return f;
+  return { ...f, deal: "sale", ...(f.deal === "rent" ? { min: undefined, max: undefined } : {}) };
+}
+
 export function filterListings(f: Filters, source: Listing[] = listings): Listing[] {
+  f = purchaseOnlyLand(f);
   return source
+    .filter((l) => !(l.type === "land" && isRent(l)))
     .filter((l) => (f.deal === "rent" ? isRent(l) : f.deal === "sale" ? !isRent(l) : true))
     .filter((l) => (f.province ? provinceOf(l) === f.province : true))
     .filter((l) => (f.city ? l.city === f.city : true))
