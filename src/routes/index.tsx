@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { propertyTypes, rentBudgets, saleBudgets, listings } from "@/lib/listings";
 import heroImg from "@/assets/hero-rwanda.jpg";
+import easternImg from "@/assets/city-eastern.jpg";
 import kigaliImg from "@/assets/city-kigali.jpg";
 import musanzeImg from "@/assets/city-musanze.jpg";
 import huyeImg from "@/assets/city-huye.jpg";
@@ -52,7 +53,7 @@ const provinceCards = [
   { name: "Kigali City", img: kigaliImg, blurb: "Gasabo · Kicukiro · Nyarugenge" },
   { name: "Northern", img: musanzeImg, blurb: "Musanze · Burera · Gicumbi" },
   { name: "Southern", img: huyeImg, blurb: "Huye · Muhanga · Nyanza" },
-  { name: "Eastern", img: heroImg, blurb: "Bugesera · Rwamagana · Kayonza" },
+  { name: "Eastern", img: easternImg, blurb: "Bugesera · Rwamagana · Kayonza" },
   { name: "Western", img: rubavuImg, blurb: "Rubavu · Karongi · Rusizi" },
 ];
 
