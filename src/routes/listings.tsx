@@ -79,7 +79,7 @@ function LoadingListings() {
         @media (prefers-reduced-motion: reduce) { .house-anim { animation: none !important } }
       `}</style>
       <div className="relative w-72 pt-6">
-        <div className="flex items-end justify-between border-b-4 border-border px-2">
+        <div className="flex items-end justify-between px-2">
           {[0, 1, 2, 3].map((i) => (
             <Home
               key={i}
