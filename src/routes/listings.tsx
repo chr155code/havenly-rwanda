@@ -4,7 +4,6 @@ import { ArrowLeft, RefreshCw } from "lucide-react";
 import { ListingCard } from "@/components/ListingCard";
 import {
   filterListings,
-  purchaseOnlyLand,
   rentBudgets,
   saleBudgets,
   type Filters,
@@ -67,7 +66,7 @@ const selectClass =
   "rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-card-foreground outline-none focus:border-primary";
 
 function Listings() {
-  const search = purchaseOnlyLand(Route.useSearch());
+  const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data, isFetching, refetch } = useSuspenseQuery(listingsQuery);
   const all = data.listings as Listing[];
@@ -75,10 +74,11 @@ function Listings() {
   const districts = province ? districtsInProvince(all, province) : [];
   const propertyTypes = Array.from(new Set(all.map((l) => l.type))).sort();
   const results = filterListings(search, all);
-  const budgets = search["deal"] === "sale" ? saleBudgets : rentBudgets;
+  const isLand = /land|plot/i.test(search["type"] ?? "");
+  const budgets = isLand || search["deal"] === "sale" ? saleBudgets : rentBudgets;
 
   const update = (patch: Partial<Filters>) =>
-    navigate({ search: (prev) => purchaseOnlyLand({ ...prev, ...patch }) });
+    navigate({ search: (prev) => ({ ...prev, ...patch }) });
 
   const budgetIndex = budgets.findIndex((b) => b.min === search["min"] && b.max === search["max"]);
 
@@ -127,11 +127,11 @@ function Listings() {
         <div className="mt-6 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-4">
           <select
             className={selectClass}
-            value={search["deal"] ?? ""}
+            value={isLand ? "sale" : (search["deal"] ?? "")}
             onChange={(e) => update({ deal: e.target.value || undefined, min: undefined, max: undefined })}
           >
-            {search["type"] !== "land" && <option value="">Rent & Buy</option>}
-            {search["type"] !== "land" && <option value="rent">Rent</option>}
+            {!isLand && <option value="">Rent & Buy</option>}
+            {!isLand && <option value="rent">Rent</option>}
             <option value="sale">Buy</option>
           </select>
 
@@ -151,7 +151,14 @@ function Listings() {
           <select
             className={`${selectClass} capitalize`}
             value={search["type"] ?? ""}
-            onChange={(e) => update({ type: e.target.value || undefined, ...(e.target.value === "land" ? { deal: "sale", min: undefined, max: undefined } : {}) })}
+            onChange={(e) => {
+              const type = e.target.value || undefined;
+              update(
+                /land|plot/i.test(type ?? "")
+                  ? { type, deal: "sale", beds: undefined, min: undefined, max: undefined }
+                  : { type },
+              );
+            }}
           >
             <option value="">Any type</option>
             {propertyTypes.map((t) => (

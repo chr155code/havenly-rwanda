@@ -65,6 +65,7 @@ function Index() {
   const [budget, setBudget] = useState("0");
   const [error, setError] = useState("");
 
+  const isLand = /land|plot/i.test(type);
   const budgets = deal === "rent" ? rentBudgets : saleBudgets;
 
   const submit = (e: React.FormEvent) => {
@@ -140,7 +141,7 @@ function Index() {
 
           <form onSubmit={submit} className="mt-9">
             <div className="mx-auto mb-6 inline-flex rounded-full border border-border/60 bg-card/50 p-1 backdrop-blur">
-              {(["rent", "sale"] as const).filter((d) => type !== "land" || d === "sale").map((d) => (
+              {(isLand ? (["sale"] as const) : (["rent", "sale"] as const)).map((d) => (
                 <button
                   key={d}
                   type="button"
@@ -179,7 +180,8 @@ function Index() {
                   </span>
                   <select className={`${selectClass} capitalize`} value={type} onChange={(e) => {
                     setType(e.target.value);
-                    if (e.target.value === "land") {
+                    // Land is only offered for sale
+                    if (/land|plot/i.test(e.target.value) && deal === "rent") {
                       setDeal("sale");
                       setBudget("0");
                     }
