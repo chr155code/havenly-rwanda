@@ -165,3 +165,16 @@
     margin-right: -0.875rem;
   }
 }
+
+/* Home page: the picture runs behind the header, with no dark strip */
+@layer utilities {
+  header.bg-header:has(+ section) {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 20;
+  }
+
+  header.bg-header + section > div {
+    padding-top: 8rem;
+  }
+}
