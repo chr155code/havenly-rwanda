@@ -178,6 +178,20 @@ function Listings() {
             </a>
           ))}
         </section>
+        <section aria-label="More property websites" className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted-foreground">Also search on:</span>
+          {[
+            ["Plut Properties", "https://plutproperties.com/"],
+            ["Kigali Property", "https://www.kigaliproperty.com/"],
+            ["Kigali Rent (area guides)", "https://kigalirent.com/"],
+            ["KigaliList", "https://kigalilist.com/"],
+            ["Kigali Inspectify", "https://kigaliinspectify.com/"],
+          ].map(([name, url]) => (
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border px-3 py-1 text-foreground/85 hover:border-primary hover:text-primary">
+              {name}
+            </a>
+          ))}
+        </section>
         <div className="mt-6 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-4">
           <select
             className={selectClass}
