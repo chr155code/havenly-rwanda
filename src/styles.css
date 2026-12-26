@@ -126,3 +126,16 @@
   }
 }
 
+
+/* Dropdown lists use the site's font and colours */
+@layer base {
+  select {
+    color-scheme: dark;
+  }
+
+  select option {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+}
