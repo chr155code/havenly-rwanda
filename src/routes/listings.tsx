@@ -1,6 +1,6 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, RefreshCw, Home, Search } from "lucide-react";
+import { ArrowLeft, RefreshCw, Home, Search, Building2, Trees, Briefcase, Store, Warehouse, Building } from "lucide-react";
 import { ListingCard } from "@/components/ListingCard";
 import {
   filterListings,
@@ -70,7 +70,24 @@ const selectClass =
   "rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-card-foreground outline-none focus:border-primary";
 
 // A magnifying glass searching along a street of houses
+// The picture and words follow what the person chose
+const loadingLooks = [
+  { match: /apartment/i, Icon: Building2, words: "apartments" },
+  { match: /land|plot/i, Icon: Trees, words: "land" },
+  { match: /office/i, Icon: Briefcase, words: "offices" },
+  { match: /commerc/i, Icon: Store, words: "commercial spaces" },
+  { match: /warehouse/i, Icon: Warehouse, words: "warehouses" },
+  { match: /building/i, Icon: Building, words: "buildings" },
+  { match: /house/i, Icon: Home, words: "houses" },
+];
+
 function LoadingListings() {
+  const { type, deal, province } = Route.useSearch();
+  const look = loadingLooks.find((l) => l.match.test(type ?? ""));
+  const Icon = look?.Icon ?? Home;
+  const forSale = deal === "sale" || /land|plot/i.test(type ?? "");
+  const action = forSale ? " for sale" : deal === "rent" ? " to rent" : "";
+  const place = province ? ` in ${province}` : " across Rwanda";
   return (
     <main role="status" className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-5 text-center">
       <style>{`
@@ -81,7 +98,7 @@ function LoadingListings() {
       <div className="relative w-72 pt-6">
         <div className="flex items-end justify-between px-2">
           {[0, 1, 2, 3].map((i) => (
-            <Home
+            <Icon
               key={i}
               className="house-anim h-14 w-14 text-primary"
               style={{ animation: `house-hop 2.4s ease-in-out ${i * 0.4}s infinite` }}
@@ -93,8 +110,8 @@ function LoadingListings() {
           style={{ animation: "house-search 3.2s ease-in-out infinite" }}
         />
       </div>
-      <p className="font-display text-2xl font-bold text-foreground">Looking for your home…</p>
-      <p className="text-sm text-muted-foreground">Checking property websites across Rwanda.</p>
+      <p className="font-display text-2xl font-bold text-foreground">Looking for {look?.words ?? "properties"}{action}…</p>
+      <p className="text-sm text-muted-foreground">Checking property websites{place}.</p>
     </main>
   );
 }
