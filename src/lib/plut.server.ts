@@ -1,9 +1,10 @@
+import { businessType } from "./business-type";
 import type { Listing } from "./listings";
 import { parseHomeRwanda } from "./partner-listings.server";
 
 const base = "https://plutproperties.com";
 // The sale and rent pages; sold homes have their own status and are skipped
-const pages = ["/status/for-rent/", "/status/for-rent/page/2/", "/status/for-sale/", "/status/for-sale/page/2/"];
+const pages = ["/status/for-rent/", "/status/for-rent/page/2/", "/status/for-sale/", "/status/for-sale/page/2/", "/property-type/commercial/", "/property-type/commercial/page/2/"];
 
 /** Plut uses the same page layout as Home Rwanda, so its reader can be reused. */
 export function parsePlut(html: string): Listing[] {
@@ -17,6 +18,7 @@ export function parsePlut(html: string): Listing[] {
   // Plut writes "2,900,000 RWF"; the shared reader expects "RWF 2,900,000"
   return parseHomeRwanda(available.replace(/(\d[\d,]*)\s*RWF/g, "RWF $1")).map((l) => ({
     ...l,
+    type: businessType(l.title, l.type),
     id: l.id.replace("homerwanda:", "plut:"),
     url: l.url.replace("https://www.homerwanda.com", base),
   }));

@@ -1,3 +1,4 @@
+import { businessType } from "./business-type";
 import type { Listing } from "./listings";
 
 const base = "https://kigalirent.com";
@@ -32,7 +33,7 @@ export function parseKigaliRent(html: string): Listing[] {
       url: base + path,
       title,
       transaction: /for sale/i.test(title) ? "sale" : "rent",
-      type: /plot|land/i.test(title) && !/house|apartment|villa/i.test(title) ? "land" : /apartment/i.test(title) ? "apartment" : "house",
+      type: businessType(title, /plot|land/i.test(title) && !/house|apartment|villa/i.test(title) ? "land" : /apartment/i.test(title) ? "apartment" : "house"),
       price: priceValue ? `${priceValue} USD` : null,
       priceValue,
       currency: "USD",
