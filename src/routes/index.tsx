@@ -1,5 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getListings } from "@/lib/listings.functions";
 import {
   AlertCircle,
   Search,
@@ -67,6 +69,9 @@ function Index() {
   const [error, setError] = useState("");
 
   const isLand = /land|plot/i.test(type);
+  // Same data as the listings page; loads after the page appears
+  const { data: live } = useQuery({ queryKey: ["listings"], queryFn: () => getListings(), staleTime: 5 * 60 * 1000 });
+  const listedCount = (live?.listings.length ?? listings.length).toLocaleString("en-US");
   const hasBedrooms = /^(apartment|house)$/i.test(type);
   const budgets = deal === "rent" ? rentBudgets : saleBudgets;
 
@@ -283,7 +288,7 @@ function Index() {
 
           <div className="mt-10 flex flex-wrap items-start justify-center gap-10">
             {[
-              { value: `${listings.length}+`, label: "Properties Listed" },
+              { value: listedCount, label: "Properties Listed" },
               { value: "5", label: "Provinces Covered" },
               { value: "4,500+", label: "Happy Renters & Buyers" },
             ].map((s) => (
