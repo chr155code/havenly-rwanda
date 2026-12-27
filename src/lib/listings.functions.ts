@@ -32,6 +32,11 @@ export const getListings = createServerFn({ method: "GET" }).handler(async () =>
   // One name per kind of property, whatever each website calls it
   const merged = mergeListings(live, stored).map((listing) => {
     const type = listing.type.trim().toLowerCase();
+    // A whole building is often filed as a house or commerce; plots stay as land
+    if (type !== "land" && !/\b(plot|land)\b/i.test(listing.title) &&
+        /\bbuilding\b[^.]*\bfor (sale|rent)\b|\b(commercial|apartment|multi[- ]?store?y) building\b|^building\b/i.test(listing.title)) {
+      return { ...listing, type: "building" };
+    }
     if (type === "villa" || /single[\s_-]*family/.test(type)) return { ...listing, type: "house" };
     if (type === "commercial") return { ...listing, type: "commerce" };
     return { ...listing, type };
