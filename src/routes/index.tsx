@@ -67,12 +67,13 @@ function Index() {
   const [error, setError] = useState("");
 
   const isLand = /land|plot/i.test(type);
+  const hasBedrooms = /^(apartment|house)$/i.test(type);
   const budgets = deal === "rent" ? rentBudgets : saleBudgets;
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!type && !beds && budget === "0") {
-      setError("Please choose a property type, number of bedrooms or a budget first — tell us what you really want.");
+    if (!type && budget === "0") {
+      setError("Please choose a property type or a budget first — tell us what you really want.");
       return;
     }
     setError("");
@@ -83,7 +84,7 @@ function Index() {
         deal,
         province: province || undefined,
         type: type || undefined,
-        beds: beds ? Number(beds) : undefined,
+        beds: hasBedrooms && beds ? Number(beds) : undefined,
         min: b.min,
         max: b.max,
       },
@@ -182,7 +183,7 @@ function Index() {
             </div>
 
             <div className="rounded-3xl border border-border/60 bg-card/35 p-5 text-left shadow-[var(--shadow-card)] backdrop-blur-md sm:p-6">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className={`grid gap-4 sm:grid-cols-2 ${hasBedrooms ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                 <label className="block">
                   <span className={labelClass}>
                     <MapPin className="h-3.5 w-3.5" /> Province
@@ -203,6 +204,7 @@ function Index() {
                   </span>
                   <select className={`${selectClass} capitalize`} value={type} onChange={(e) => {
                     setType(e.target.value);
+                    setBeds("");
                     // Land is only offered for sale
                     if (/land|plot/i.test(e.target.value) && deal === "rent") {
                       setDeal("sale");
@@ -218,6 +220,7 @@ function Index() {
                   </select>
                 </label>
 
+                {hasBedrooms && (
                 <label className="block">
                   <span className={labelClass}>
                     <BedDouble className="h-3.5 w-3.5" /> Bedrooms
@@ -231,6 +234,7 @@ function Index() {
                     ))}
                   </select>
                 </label>
+                )}
 
                 <label className="block">
                   <span className={labelClass}>

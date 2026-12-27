@@ -124,9 +124,11 @@ function Listings() {
   const province = search["province"];
   const districts = province ? districtsInProvince(all, province) : [];
   const propertyTypes = Array.from(new Set(all.map((l) => l.type))).sort();
-  const priced = filterListings(search, all).filter((l) => l.priceValue);
+  const hasBedrooms = /^(apartment|house)$/i.test(search["type"] ?? "");
+  const filters = hasBedrooms ? search : { ...search, beds: undefined };
+  const priced = filterListings(filters, all).filter((l) => l.priceValue);
   // A budget can't be applied to a property with no price, so these ignore it
-  const onRequest = filterListings({ ...search, min: undefined, max: undefined }, all).filter((l) => !l.priceValue);
+  const onRequest = filterListings({ ...filters, min: undefined, max: undefined }, all).filter((l) => !l.priceValue);
   const total = priced.length + onRequest.length;
   const isLand = /land|plot/i.test(search["type"] ?? "");
   const budgets = isLand || search["deal"] === "sale" ? saleBudgets : rentBudgets;
@@ -224,7 +226,9 @@ function Listings() {
               update(
                 /land|plot/i.test(type ?? "")
                   ? { type, deal: "sale", beds: undefined, min: undefined, max: undefined }
-                  : { type },
+                  : /^(apartment|house)$/i.test(type ?? "")
+                    ? { type }
+                    : { type, beds: undefined },
               );
             }}
           >
@@ -236,6 +240,7 @@ function Listings() {
             ))}
           </select>
 
+          {hasBedrooms && (
           <select
             className={selectClass}
             value={search["beds"] ?? ""}
@@ -248,6 +253,7 @@ function Listings() {
               </option>
             ))}
           </select>
+          )}
 
           <select
             className={selectClass}
