@@ -26,7 +26,9 @@ export function parseInspectify(html: string): Listing[] {
 
     const price = words.match(/([\d,]+)\s*(RWF|USD)\b/);
     const priceValue = price ? Number(price[1]!.replace(/,/g, "")) : null;
-    const place = words.match(/(?:RWF|USD)\s+([A-Za-z]+),\s*Kigali/)?.[1] ?? "";
+    // The title often names the neighbourhood: "House for Rent in Kibagabaga"
+    const place = words.replace(title, "").match(/\b([A-Z][a-z]+),\s*Kigali\b/)?.[1]
+      ?? title.match(/\bin\s+(?!Kigali|Rwanda)([A-Z][a-z]+)/)?.[1] ?? "";
     const beds = words.match(/(\d+)\s*Bedrooms?\b/i);
     const baths = words.match(/(\d+)\s*Bathrooms?\b/i);
     const kind = /apartment/i.test(title) ? "apartment" : /house|villa|home|mansion/i.test(title) ? "house" : /plot|land|farm/i.test(title) ? "land" : /building/i.test(title) ? "building" : "house";

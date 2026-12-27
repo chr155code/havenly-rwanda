@@ -9,12 +9,16 @@ export function ListingCard({ listing }: { listing: Listing }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]">
       <a href={listing.url} target="_blank" rel="noopener noreferrer" className="relative block aspect-[4/3] overflow-hidden bg-muted">
+        {/* Shows through while a photo is missing or still loading */}
+        <span className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
+          Photo not available yet
+        </span>
         {listing.image && (
           <img
             src={listing.image}
             alt={listing.title}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="relative h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}
         <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary-foreground">
