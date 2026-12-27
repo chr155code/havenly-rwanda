@@ -26,7 +26,9 @@ export const getListings = createServerFn({ method: "GET" }).handler(async () =>
   const kigaliProperty = await Promise.allSettled([fetchKigaliProperty()]);
   const { fetchKigaliList } = await import("./kigalilist.server");
   const kigaliList = await Promise.allSettled([fetchKigaliList()]);
-  const responses = [...existing, ...additions, ...kigaliRent, ...plut, ...kigaliProperty, ...kigaliList];
+  const { fetchInspectify } = await import("./inspectify.server");
+  const inspectify = await Promise.allSettled([fetchInspectify()]);
+  const responses = [...existing, ...additions, ...kigaliRent, ...plut, ...kigaliProperty, ...kigaliList, ...inspectify];
   const groups = responses.map((response) => response.status === "fulfilled" ? response.value : []);
   const live = groups.flat();
   // One name per kind of property, whatever each website calls it

@@ -139,10 +139,9 @@ function Index() {
           <p className="mx-auto mt-5 max-w-xl text-base text-foreground/85">
             Fill in your requirements below and we'll show you matching properties instantly.
           </p>
-          <p className="mt-3 text-sm text-foreground/75">House in Rwanda · Ziinga · Home Rwanda · Terra · Nextline Homes · Quick Homes Rwanda · Kigali Rent · Plut Properties · Kigali Property · KigaliList</p>
+          <p className="mt-3 text-sm text-foreground/75">House in Rwanda · Ziinga · Home Rwanda · Terra · Nextline Homes · Quick Homes Rwanda · Kigali Rent · Plut Properties · Kigali Property · KigaliList · Kigali Inspectify</p>
           <p className="mt-1 text-sm text-foreground/75">
             {[
-              ["Kigali Inspectify", "https://kigaliinspectify.com/"],
               ["Office Hub", "https://www.office-hub.com/rw"],
               ["Instant Offices", "https://www.instantoffices.com/de/rw/buro-mieten/kigali"],
             ].map(([name, url], i) => (
@@ -368,7 +367,6 @@ function Index() {
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["Kigali Inspectify", "Homes, offices and warehouses", "https://kigaliinspectify.com/"],
             ["Office Hub", "Coworking and serviced offices", "https://www.office-hub.com/rw"],
             ["Instant Offices", "Flexible offices in Kigali", "https://www.instantoffices.com/de/rw/buro-mieten/kigali"],
             ["Booking.com", "Hotels and guesthouses", "https://www.booking.com/country/rw.en-gb.html"],

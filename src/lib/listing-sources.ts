@@ -9,6 +9,7 @@ export const listingSources = [
   { name: "Plut Properties", host: "plutproperties.com", url: "https://plutproperties.com/" },
   { name: "Kigali Property", host: "www.kigaliproperty.com", url: "https://www.kigaliproperty.com/" },
   { name: "KigaliList", host: "kigalilist.com", url: "https://kigalilist.com/" },
+  { name: "Kigali Inspectify", host: "kigaliinspectify.com", url: "https://kigaliinspectify.com/" },
 ] as const;
 
 export function sourceOf(url: string) {
