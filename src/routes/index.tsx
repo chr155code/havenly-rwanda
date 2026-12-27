@@ -139,12 +139,10 @@ function Index() {
           <p className="mx-auto mt-5 max-w-xl text-base text-foreground/85">
             Fill in your requirements below and we'll show you matching properties instantly.
           </p>
-          <p className="mt-3 text-sm text-foreground/75">House in Rwanda · Ziinga · Home Rwanda · Terra · Nextline Homes · Quick Homes Rwanda</p>
+          <p className="mt-3 text-sm text-foreground/75">House in Rwanda · Ziinga · Home Rwanda · Terra · Nextline Homes · Quick Homes Rwanda · Kigali Rent · Plut Properties</p>
           <p className="mt-1 text-sm text-foreground/75">
             {[
-              ["Plut Properties", "https://plutproperties.com/"],
               ["Kigali Property", "https://www.kigaliproperty.com/"],
-              ["Kigali Rent", "https://kigalirent.com/"],
               ["KigaliList", "https://kigalilist.com/"],
               ["Kigali Inspectify", "https://kigaliinspectify.com/"],
               ["Office Hub", "https://www.office-hub.com/rw"],
@@ -362,6 +360,56 @@ function Index() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="more-sites-title" className="mx-auto max-w-6xl px-5 pt-12">
+        <h2 id="more-sites-title" className="font-display text-3xl font-bold text-foreground">More places to search</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          These open other websites. Their adverts are not included in our search results.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Kigali Property", "Houses, apartments and land", "https://www.kigaliproperty.com/"],
+            ["KigaliList", "Homes, plots and commercial property", "https://kigalilist.com/"],
+            ["Kigali Inspectify", "Homes, offices and warehouses", "https://kigaliinspectify.com/"],
+            ["Office Hub", "Coworking and serviced offices", "https://www.office-hub.com/rw"],
+            ["Instant Offices", "Flexible offices in Kigali", "https://www.instantoffices.com/de/rw/buro-mieten/kigali"],
+            ["Booking.com", "Hotels and guesthouses", "https://www.booking.com/country/rw.en-gb.html"],
+            ["Hotels.com", "Hotels across Rwanda", "https://uk.hotels.com/es/co10233147/hoteles-en-ruanda"],
+            ["ZenHotels", "Hotels and motels", "https://www.zenhotels.com/hotel/rwanda/"],
+            ["Trip.com", "Motels", "https://ca.trip.com/motels/country/rwanda.html"],
+          ].map(([name, offers, url]) => (
+            <article key={name} className="rounded-2xl border border-border bg-card p-5">
+              <h3 className="text-lg font-bold text-card-foreground">{name}</h3>
+              <p className="text-sm text-muted-foreground">{offers}</p>
+              <a href={url} target="_blank" rel="noopener noreferrer" className="mt-4 block text-sm font-semibold text-primary">
+                Visit website
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="hotels-title" className="mx-auto max-w-6xl px-5 py-12">
+        <h2 id="hotels-title" className="font-display text-3xl font-bold text-foreground">Hotels & motels</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Contact each place directly to check prices and free rooms.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { name: "Migano Hotel", town: "Musanze", phone: "+250783971050", url: "https://www.miganohotels.com/" },
+            { name: "Migano Rubavu", town: "Rubavu", phone: "+250782110344", url: "https://www.miganohotels.com/migano-rubavu/" },
+            { name: "La Palme Hotel", town: "Musanze", phone: "+250787495453", url: "https://lapalmehotel.net/" },
+            { name: "M Hotel", town: "Kigali", phone: "+250790907777", url: "https://mhotelkigali.com/" },
+          ].map((h) => (
+            <article key={h.name} className="rounded-2xl border border-border bg-card p-5">
+              <h3 className="text-lg font-bold text-card-foreground">{h.name}</h3>
+              <p className="text-sm text-muted-foreground">{h.town}</p>
+              <a href={`tel:${h.phone}`} className="mt-4 block text-sm text-card-foreground hover:text-primary">{h.phone}</a>
+              <a href={h.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm font-semibold text-primary">
+                Visit website
+              </a>
+            </article>
+          ))}
         </div>
       </section>
 

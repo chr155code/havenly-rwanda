@@ -46,6 +46,8 @@ export function filterListings(f: Filters, source: Listing[] = listings): Listin
     .filter((l) => (f.city ? l.city === f.city : true))
     .filter((l) => (f.type ? l.type === f.type : true))
     .filter((l) => (f.beds ? (l.bedrooms ?? 0) >= f.beds : true))
+    // Budgets are in francs, so dollar prices cannot be compared with them
+    .filter((l) => (f.min || f.max ? l.currency !== "USD" : true))
     .filter((l) => (f.min ? (l.priceValue ?? 0) >= f.min : true))
     .filter((l) => (f.max ? (l.priceValue ?? 0) <= f.max : true))
     .sort((a, b) => (a.priceValue ?? 0) - (b.priceValue ?? 0));

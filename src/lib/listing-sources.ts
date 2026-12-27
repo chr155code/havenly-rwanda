@@ -5,6 +5,8 @@ export const listingSources = [
   { name: "Terra", host: "marketplace.terra.rw", url: "https://www.terra.rw/" },
   { name: "Nextline Homes", host: "www.nextlinehomes.com", url: "https://www.nextlinehomes.com/" },
   { name: "Quick Homes Rwanda", host: "www.quick.rw", url: "https://www.quick.rw/" },
+  { name: "Kigali Rent", host: "kigalirent.com", url: "https://kigalirent.com/" },
+  { name: "Plut Properties", host: "plutproperties.com", url: "https://plutproperties.com/" },
 ] as const;
 
 export function sourceOf(url: string) {

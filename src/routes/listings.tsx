@@ -179,18 +179,20 @@ function Listings() {
               <span className="ml-2 text-muted-foreground">{source.count} listings{!source.available ? " · temporarily unavailable" : ""}</span>
             </a>
           ))}
-        </section>
-        <section aria-label="More property websites" className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted-foreground">Also search on:</span>
           {[
-            ["Plut Properties", "https://plutproperties.com/"],
             ["Kigali Property", "https://www.kigaliproperty.com/"],
-            ["Kigali Rent (area guides)", "https://kigalirent.com/"],
             ["KigaliList", "https://kigalilist.com/"],
             ["Kigali Inspectify", "https://kigaliinspectify.com/"],
+            ["Office Hub", "https://www.office-hub.com/rw"],
+            ["Instant Offices", "https://www.instantoffices.com/de/rw/buro-mieten/kigali"],
+            ["Booking.com", "https://www.booking.com/country/rw.en-gb.html"],
+            ["Hotels.com", "https://uk.hotels.com/es/co10233147/hoteles-en-ruanda"],
+            ["ZenHotels", "https://www.zenhotels.com/hotel/rwanda/"],
+            ["Trip.com", "https://ca.trip.com/motels/country/rwanda.html"],
           ].map(([name, url]) => (
-            <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-border px-3 py-1 text-foreground/85 hover:border-primary hover:text-primary">
-              {name}
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-border bg-card px-4 py-2 text-sm text-card-foreground">
+              <span className="font-semibold">{name}</span>
+              <span className="ml-2 text-muted-foreground">visit website</span>
             </a>
           ))}
         </section>
@@ -350,7 +352,7 @@ function Listings() {
       </div>
 
       <footer className="bg-surface-light py-10 text-center text-sm text-surface-light-foreground/70">
-        © 2026 Havenly Rwanda. Listings sourced from House in Rwanda, Ziinga, Home Rwanda, Terra, Nextline Homes and Quick Homes Rwanda.
+        © 2026 Havenly Rwanda. Listings sourced from House in Rwanda, Ziinga, Home Rwanda, Terra, Nextline Homes, Quick Homes Rwanda, Kigali Rent and Plut Properties.
       </footer>
 
     </main>
