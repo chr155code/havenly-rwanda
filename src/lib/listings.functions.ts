@@ -29,7 +29,13 @@ export const getListings = createServerFn({ method: "GET" }).handler(async () =>
   const responses = [...existing, ...additions, ...kigaliRent, ...plut, ...kigaliProperty, ...kigaliList];
   const groups = responses.map((response) => response.status === "fulfilled" ? response.value : []);
   const live = groups.flat();
-  const merged = mergeListings(live, stored);
+  // One name per kind of property, whatever each website calls it
+  const merged = mergeListings(live, stored).map((listing) => {
+    const type = listing.type.trim().toLowerCase();
+    if (type === "villa" || /single[\s_-]*family/.test(type)) return { ...listing, type: "house" };
+    if (type === "commercial") return { ...listing, type: "commerce" };
+    return { ...listing, type };
+  });
   const sources = listingSources.map((source, index) => ({
     name: source.name, url: source.url,
     count: merged.filter((listing) => sourceOf(listing.url)?.name === source.name).length,
