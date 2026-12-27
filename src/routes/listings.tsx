@@ -180,8 +180,6 @@ function Listings() {
             </a>
           ))}
           {[
-            ["Kigali Property", "https://www.kigaliproperty.com/"],
-            ["KigaliList", "https://kigalilist.com/"],
             ["Kigali Inspectify", "https://kigaliinspectify.com/"],
             ["Office Hub", "https://www.office-hub.com/rw"],
             ["Instant Offices", "https://www.instantoffices.com/de/rw/buro-mieten/kigali"],
@@ -352,7 +350,7 @@ function Listings() {
       </div>
 
       <footer className="bg-surface-light py-10 text-center text-sm text-surface-light-foreground/70">
-        © 2026 Havenly Rwanda. Listings sourced from House in Rwanda, Ziinga, Home Rwanda, Terra, Nextline Homes, Quick Homes Rwanda, Kigali Rent and Plut Properties.
+        © 2026 Havenly Rwanda. Listings sourced from House in Rwanda, Ziinga, Home Rwanda, Terra, Nextline Homes, Quick Homes Rwanda, Kigali Rent, Plut Properties, Kigali Property and KigaliList.
       </footer>
 
     </main>

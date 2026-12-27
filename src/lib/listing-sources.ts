@@ -7,6 +7,8 @@ export const listingSources = [
   { name: "Quick Homes Rwanda", host: "www.quick.rw", url: "https://www.quick.rw/" },
   { name: "Kigali Rent", host: "kigalirent.com", url: "https://kigalirent.com/" },
   { name: "Plut Properties", host: "plutproperties.com", url: "https://plutproperties.com/" },
+  { name: "Kigali Property", host: "www.kigaliproperty.com", url: "https://www.kigaliproperty.com/" },
+  { name: "KigaliList", host: "kigalilist.com", url: "https://kigalilist.com/" },
 ] as const;
 
 export function sourceOf(url: string) {

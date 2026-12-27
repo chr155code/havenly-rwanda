@@ -22,7 +22,11 @@ export const getListings = createServerFn({ method: "GET" }).handler(async () =>
   const kigaliRent = await Promise.allSettled([fetchKigaliRent()]);
   const { fetchPlut } = await import("./plut.server");
   const plut = await Promise.allSettled([fetchPlut()]);
-  const responses = [...existing, ...additions, ...kigaliRent, ...plut];
+  const { fetchKigaliProperty } = await import("./kigaliproperty.server");
+  const kigaliProperty = await Promise.allSettled([fetchKigaliProperty()]);
+  const { fetchKigaliList } = await import("./kigalilist.server");
+  const kigaliList = await Promise.allSettled([fetchKigaliList()]);
+  const responses = [...existing, ...additions, ...kigaliRent, ...plut, ...kigaliProperty, ...kigaliList];
   const groups = responses.map((response) => response.status === "fulfilled" ? response.value : []);
   const live = groups.flat();
   const merged = mergeListings(live, stored);
