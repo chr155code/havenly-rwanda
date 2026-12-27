@@ -34,6 +34,10 @@ export const getListings = createServerFn({ method: "GET" }).handler(async () =>
   // One name per kind of property, whatever each website calls it
   const merged = mergeListings(live, stored).map((listing) => {
     const type = listing.type.trim().toLowerCase();
+    // Lease rights and shop units are not a whole building, even if the title names one
+    if (/\bleasehold agreements?\b|\bshops? (in|for)\b/i.test(listing.title)) {
+      return { ...listing, type: "commerce" };
+    }
     // A whole building is often filed as a house or commerce; plots stay as land
     if (type !== "land" && !/\b(plot|land)\b/i.test(listing.title) &&
         /\bbuildings?\b/i.test(listing.title) &&
