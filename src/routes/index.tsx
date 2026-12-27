@@ -162,6 +162,22 @@ function Index() {
               Offices for business
             </Link>
           </p>
+          <p className="mt-1 text-sm text-foreground/75">
+            Hotels & motels:{" "}
+            {[
+              ["Booking.com", "https://www.booking.com/country/rw.en-gb.html"],
+              ["Hotels.com", "https://uk.hotels.com/es/co10233147/hoteles-en-ruanda"],
+              ["ZenHotels", "https://www.zenhotels.com/hotel/rwanda/"],
+              ["Trip.com", "https://ca.trip.com/motels/country/rwanda.html"],
+            ].map(([name, url], i) => (
+              <span key={name}>
+                {i > 0 && " · "}
+                <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                  {name}
+                </a>
+              </span>
+            ))}
+          </p>
 
           <form onSubmit={submit} className="mt-9">
             <div className="mx-auto mb-6 inline-flex rounded-full border border-border/60 bg-card/50 p-1 backdrop-blur">
